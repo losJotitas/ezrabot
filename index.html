@@ -3,330 +3,439 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Academia Digital de Creadores & Hotmart Pro - EZRA Asistente Ejecutivo</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <title>Ezrabot | Tu asistente de cómics</title>
+
   <style>
-    body { font-family: 'Plus Jakarta Sans', sans-serif; }
-    .custom-scrollbar::-webkit-scrollbar { width: 5px; height: 5px; }
-    .custom-scrollbar::-webkit-scrollbar-track { background: #0b1120; }
-    .custom-scrollbar::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 4px; }
+    :root {
+      --azul: #1237a5;
+      --oscuro: #11152a;
+      --claro: #f5f7fc;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      background: var(--claro);
+      color: var(--oscuro);
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    header {
+      height: 76px;
+      padding: 0 8%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: white;
+      box-shadow: 0 2px 14px #121a3212;
+      position: relative;
+      z-index: 2;
+    }
+
+    .logo {
+      color: #101a45;
+      font-size: 36px;
+      font-weight: 900;
+      letter-spacing: -2px;
+      text-decoration: none;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+    }
+
+    nav a {
+      color: #333a50;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--azul);
+    }
+
+    .menu-button {
+      display: none;
+      border: 0;
+      background: transparent;
+      color: var(--oscuro);
+      font-size: 26px;
+      cursor: pointer;
+    }
+
+    .hero {
+      min-height: 590px;
+      display: grid;
+      place-items: center;
+      position: relative;
+      overflow: hidden;
+      color: white;
+      text-align: center;
+      background:
+        linear-gradient(90deg, #090c25bb, #11152a44, #090c25bb),
+        url("https://images.unsplash.com/photo-1608889175123-8ee362201f81?auto=format&fit=crop&w=1800&q=85")
+        center 45% / cover;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(0deg, #090c2580, transparent 55%);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 780px;
+      padding: 50px 24px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      margin-bottom: 18px;
+      padding: 8px 14px;
+      border: 1px solid #ffffff70;
+      border-radius: 30px;
+      background: #ffffff1a;
+      font-size: 13px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin-bottom: 18px;
+      font-size: clamp(42px, 8vw, 78px);
+      line-height: 1;
+      letter-spacing: -3px;
+    }
+
+    .hero p {
+      max-width: 600px;
+      margin: 0 auto 28px;
+      color: #f1f2ff;
+      font-size: 18px;
+      line-height: 1.6;
+    }
+
+    .primary-button {
+      display: inline-block;
+      padding: 14px 24px;
+      border: 0;
+      border-radius: 12px;
+      background: #546dff;
+      color: white;
+      font-size: 16px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    .primary-button:hover {
+      transform: translateY(-2px);
+      background: #3f58eb;
+    }
+
+    .section {
+      width: min(1100px, 90%);
+      margin: 0 auto;
+      padding: 58px 0;
+    }
+
+    .section h2 {
+      margin-bottom: 12px;
+      font-size: 30px;
+    }
+
+    .section-intro {
+      margin-bottom: 26px;
+      color: #626a7c;
+      line-height: 1.6;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .card {
+      padding: 22px;
+      border: 1px solid #e6e9f2;
+      border-radius: 16px;
+      background: white;
+      box-shadow: 0 8px 24px #1c28500a;
+    }
+
+    .card-icon {
+      margin-bottom: 14px;
+      font-size: 30px;
+    }
+
+    .card h3 {
+      margin-bottom: 8px;
+      font-size: 18px;
+    }
+
+    .card p {
+      color: #626a7c;
+      line-height: 1.5;
+    }
+
+    .chat-box {
+      max-width: 720px;
+      padding: 22px;
+      border: 1px solid #e6e9f2;
+      border-radius: 16px;
+      background: white;
+      box-shadow: 0 8px 24px #1c28500a;
+    }
+
+    #messages {
+      min-height: 100px;
+      max-height: 260px;
+      overflow-y: auto;
+      margin-bottom: 16px;
+    }
+
+    .message {
+      width: fit-content;
+      max-width: 90%;
+      margin: 8px 0;
+      padding: 11px 14px;
+      border-radius: 12px;
+      background: #f0f2f8;
+      line-height: 1.5;
+    }
+
+    .message.user {
+      margin-left: auto;
+      background: #e8edff;
+    }
+
+    .chat-form {
+      display: flex;
+      gap: 10px;
+    }
+
+    .chat-form input {
+      flex: 1;
+      min-width: 0;
+      padding: 13px;
+      border: 1px solid #dce0eb;
+      border-radius: 10px;
+      font-size: 15px;
+      outline: none;
+    }
+
+    .chat-form input:focus {
+      border-color: #546dff;
+    }
+
+    footer {
+      padding: 24px;
+      background: #10152d;
+      color: #d8dcef;
+      text-align: center;
+      font-size: 14px;
+    }
+
+    @media (max-width: 700px) {
+      header {
+        height: 68px;
+        padding: 0 5%;
+      }
+
+      .logo {
+        font-size: 30px;
+      }
+
+      .menu-button {
+        display: block;
+      }
+
+      nav {
+        display: none;
+        position: absolute;
+        top: 68px;
+        right: 0;
+        left: 0;
+        padding: 20px;
+        background: white;
+        box-shadow: 0 8px 14px #121a3212;
+        flex-direction: column;
+        gap: 18px;
+      }
+
+      nav.open {
+        display: flex;
+      }
+
+      .hero {
+        min-height: 500px;
+      }
+
+      .cards {
+        grid-template-columns: 1fr;
+      }
+
+      .chat-form {
+        flex-direction: column;
+      }
+
+      .chat-form button {
+        width: 100%;
+      }
+    }
   </style>
 </head>
-<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col antialiased selection:bg-indigo-600 selection:text-white">
 
-  <!-- HEADER PROFESIONAL EZRA (SIN ROBOT NI TEXTOS DE IA) -->
-  <header class="bg-slate-900/95 border-b border-slate-800 sticky top-0 z-40 backdrop-blur-md">
-    <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
-      <div class="flex items-center gap-3">
-        <!-- Logo Ejecutivo Monograma EZRA -->
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 via-blue-600 to-emerald-400 flex items-center justify-center font-bold text-white shadow-lg shadow-indigo-500/20 ring-1 ring-white/10">
-          <i class="fa-solid fa-sparkles text-lg text-white"></i>
-        </div>
-        <div class="flex flex-col">
-          <span class="font-extrabold text-lg text-white leading-tight tracking-tight">EZRA</span>
-          <span class="text-[10px] text-indigo-300 font-semibold tracking-wide">Tu Asistente de Confianza 24/7</span>
-        </div>
-      </div>
+<body>
+  <header>
+    <a class="logo" href="#">Ezrabot</a>
 
-      <div class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-semibold">
-        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-        <span>Asesora en vivo · Respuesta inmediata</span>
-      </div>
+    <button class="menu-button" id="menuButton" aria-label="Abrir menú">
+      ☰
+    </button>
 
-      <div class="flex items-center gap-2">
-        <a href="https://wa.me/573128765432?text=Hola,%20quisiera%20información%20sobre%20sus%20productos" target="_blank" class="bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs px-3.5 py-2 rounded-xl flex items-center gap-1.5 transition-all shadow-md shadow-emerald-600/20">
-          <i class="fa-brands fa-whatsapp text-sm"></i>
-          <span>WhatsApp Oficial</span>
-        </a>
-        <button onclick="toggleChatModal()" class="bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-xs px-3.5 py-2 rounded-xl flex items-center gap-1.5 transition-all shadow-md shadow-indigo-600/30">
-          <i class="fa-solid fa-comment-dots text-xs"></i>
-          <span>Conversar en Vivo</span>
-        </button>
-      </div>
-    </div>
+    <nav id="menu">
+      <a href="#inicio">Inicio</a>
+      <a href="#explorar">Explorar</a>
+      <a href="#recomendaciones">Cómics</a>
+      <a href="#chat">Hablar con Ezrabot</a>
+    </nav>
   </header>
 
-  <!-- CONTENEDOR PRINCIPAL CLIENTE -->
-  <main class="max-w-7xl w-full mx-auto p-4 sm:p-6 lg:p-8 flex-1 space-y-8">
-    <!-- HERO / BANNER PRINCIPAL -->
-    <div class="p-6 sm:p-10 rounded-3xl bg-gradient-to-br from-slate-900 via-indigo-950/30 to-slate-950 border border-slate-800 flex flex-col lg:flex-row items-center justify-between gap-8 shadow-2xl">
-      <div class="space-y-3 text-center lg:text-left max-w-2xl">
-        <span class="text-xs font-bold text-indigo-400 uppercase tracking-widest">CURSOS • ATENCIÓN PERSONALIZADA</span>
-        <h1 class="text-2xl sm:text-4xl font-extrabold text-white leading-tight">Academia Digital de Creadores & Hotmart Pro</h1>
-        <p class="text-sm sm:text-base text-slate-300">Aprende habilidades digitales de alta demanda y factura en dólares</p>
-        <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2 pt-2 text-xs text-slate-400 font-mono">
-          <span class="bg-slate-900 px-3 py-1.5 rounded-lg border border-slate-800"><i class="fa-solid fa-clock text-indigo-400 mr-1.5"></i>Atención Inmediata</span>
-          <span class="bg-slate-900 px-3 py-1.5 rounded-lg border border-slate-800"><i class="fa-solid fa-bolt text-emerald-400 mr-1.5"></i>Entrega &lt; 3 seg</span>
-          <span class="bg-slate-900 px-3 py-1.5 rounded-lg border border-slate-800"><i class="fa-solid fa-shield-halved text-amber-400 mr-1.5"></i>Garantía Total</span>
-        </div>
+  <main>
+    <section class="hero" id="inicio">
+      <div class="hero-content">
+        <span class="eyebrow">Tu universo de historias</span>
+        <h1>¡Hola! Soy Ezrabot</h1>
+        <p>
+          Descubre nuevos cómics, encuentra héroes increíbles
+          y crea tu próxima aventura.
+        </p>
+        <a class="primary-button" href="#explorar">Explorar cómics</a>
       </div>
-      <div class="p-5 bg-slate-900/90 border border-slate-800 rounded-2xl flex flex-col items-center gap-3 shrink-0 w-64 shadow-xl">
-        <div class="text-[11px] font-bold text-indigo-400 tracking-wider uppercase">Asesora Asignada</div>
-        <div class="w-16 h-16 rounded-full bg-gradient-to-tr from-indigo-600 to-blue-500 flex items-center justify-center text-3xl shadow-lg ring-2 ring-indigo-400/30">
-          👩‍💼
-        </div>
-        <div class="text-xs font-bold text-white">CAMILA (En línea)</div>
-        <button onclick="toggleChatModal()" class="w-full py-2 px-4 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl text-xs font-bold transition-all shadow-md shadow-indigo-600/30">
-          Conversar en Vivo
-        </button>
-      </div>
-    </div>
+    </section>
 
-    <!-- CATÁLOGO DE PRODUCTOS -->
-    <div class="space-y-4">
-      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
-        <h2 class="text-xl font-bold text-white">Catálogo de Productos para Venta Rápida</h2>
-        <span class="text-xs text-slate-400 font-mono">Despacho Digital Instantáneo</span>
-      </div>
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-        
-        <div class="p-6 rounded-2xl bg-slate-900/70 border border-slate-800 flex flex-col justify-between space-y-4 hover:border-slate-700 transition-all shadow-lg">
-          <div class="space-y-2.5">
-            <div class="flex items-center justify-between">
-              <span class="text-[10px] font-mono px-2.5 py-1 rounded bg-indigo-500/10 text-indigo-400 uppercase font-bold tracking-wider">course</span>
-              <span class="text-[11px] text-emerald-400 font-bold">Entrega Inmediata</span>
-            </div>
-            <h3 class="text-sm sm:text-base font-bold text-white">Masterclass: Ventas Automáticas con IA y Embudos</h3>
-            <p class="text-xs text-slate-400 leading-relaxed line-clamp-2">Curso completo en video HD con plantillas descargables y sesiones en vivo.</p>
-          </div>
-          <div class="pt-3 border-t border-slate-800 flex items-center justify-between">
-            <span class="text-xl font-extrabold text-emerald-400 font-mono">$47 USD</span>
-            <div class="flex gap-1.5">
-              <button onclick="openChatWithProduct('Masterclass%3A%20Ventas%20Autom%C3%A1ticas%20con%20IA%20y%20Embudos')" class="bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold px-2.5 py-1.5 rounded-xl transition-all">
-                Consultar
-              </button>
-              <button onclick="startCheckout('prod-cu1', 'Masterclass%3A%20Ventas%20Autom%C3%A1ticas%20con%20IA%20y%20Embudos', 47)" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-3 py-1.5 rounded-xl transition-all shadow-md shadow-emerald-600/20">
-                Comprar
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+    <section class="section" id="explorar">
+      <h2>¿Qué puedes hacer?</h2>
+      <p class="section-intro">
+        Cuéntame qué tipo de historias te gustan y te ayudaré a encontrar tu próxima lectura.
+      </p>
 
-    <!-- ENLACES A REDES SOCIALES OFICIALES -->
-    <div class="p-6 rounded-2xl bg-slate-900/60 border border-slate-800 space-y-3">
-      <h3 class="text-sm font-bold text-white">Canales Oficiales de Contacto</h3>
-      <div class="flex flex-wrap gap-3">
-        <a href="https://wa.me/573128765432" target="_blank" class="p-3 bg-slate-950 border border-slate-800 hover:border-emerald-500/40 rounded-xl flex items-center gap-2 text-xs text-slate-200">
-          <i class="fa-brands fa-whatsapp text-emerald-400 text-lg"></i>
-          <span>WhatsApp: +57 312 876-5432</span>
-        </a>
-        <a href="https://t.me/academiadigital_bot" target="_blank" class="p-3 bg-slate-950 border border-slate-800 hover:border-sky-500/40 rounded-xl flex items-center gap-2 text-xs text-slate-200">
-          <i class="fa-brands fa-telegram text-sky-400 text-lg"></i>
-          <span>Telegram</span>
-        </a>
-        <a href="https://instagram.com/academiadigital.latam" target="_blank" class="p-3 bg-slate-950 border border-slate-800 hover:border-pink-500/40 rounded-xl flex items-center gap-2 text-xs text-slate-200">
-          <i class="fa-brands fa-instagram text-pink-400 text-lg"></i>
-          <span>Instagram</span>
-        </a>
-        <a href="https://tiktok.com/@academiadigital" target="_blank" class="p-3 bg-slate-950 border border-slate-800 hover:border-slate-500 rounded-xl flex items-center gap-2 text-xs text-slate-200">
-          <i class="fa-brands fa-tiktok text-white text-lg"></i>
-          <span>TikTok</span>
-        </a>
+      <div class="cards" id="recomendaciones">
+        <article class="card">
+          <div class="card-icon">🦸</div>
+          <h3>Conoce héroes</h3>
+          <p>Encuentra personajes nuevos y descubre sus aventuras.</p>
+        </article>
+
+        <article class="card">
+          <div class="card-icon">📚</div>
+          <h3>Recibe recomendaciones</h3>
+          <p>Busca cómics de acción, fantasía, misterio y mucho más.</p>
+        </article>
+
+        <article class="card">
+          <div class="card-icon">✨</div>
+          <h3>Imagina historias</h3>
+          <p>Inventa ideas para personajes, mundos y aventuras originales.</p>
+        </article>
       </div>
-    </div>
+    </section>
+
+    <section class="section" id="chat">
+      <h2>Habla con Ezrabot</h2>
+      <p class="section-intro">Escribe un mensaje para recibir una respuesta de demostración.</p>
+
+      <div class="chat-box">
+        <div id="messages" aria-live="polite">
+          <div class="message">¡Hola! ¿Qué tipo de cómic te gustaría leer?</div>
+        </div>
+
+        <form class="chat-form" id="chatForm">
+          <input
+            id="userInput"
+            type="text"
+            placeholder="Por ejemplo: quiero un cómic de aventuras…"
+            autocomplete="off"
+            required
+          >
+          <button class="primary-button" type="submit">Enviar</button>
+        </form>
+      </div>
+    </section>
   </main>
 
-  <!-- PIE DE PÁGINA DISCRETO CON ACCESO OCULTO AL DASHBOARD -->
-  <footer class="mt-auto border-t border-slate-800 py-6 px-4 text-center text-xs text-slate-500 flex flex-col sm:flex-row items-center justify-between max-w-7xl mx-auto w-full gap-3">
-    <span>© 2026 Academia Digital de Creadores & Hotmart Pro · Atención y Ventas Personalizadas</span>
-    <div class="flex items-center gap-3">
-      <span class="text-[11px] text-slate-600">Servicio de atención garantizado</span>
-      <!-- Toque secreto para el dueño (3 clics o Ctrl+Shift+A) -->
-      <button onclick="handleAdminSecretClick()" class="p-1 text-slate-600 hover:text-slate-400 transition-colors" title="Acceso reservado">
-        <i class="fa-solid fa-lock text-xs opacity-40"></i>
-      </button>
-    </div>
+  <footer>
+    Ezrabot · Hecho para amantes de los cómics
   </footer>
 
-  <!-- MODAL DE CHAT EN VIVO -->
-  <div id="chatModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
-    <div class="bg-slate-900 border border-slate-800 rounded-2xl max-w-md w-full h-[580px] flex flex-col shadow-2xl overflow-hidden">
-      <div class="p-3.5 bg-slate-950 border-b border-slate-800 flex items-center justify-between">
-        <div class="flex items-center gap-2">
-          <div class="w-8 h-8 rounded-full bg-indigo-600/30 text-indigo-300 flex items-center justify-center font-bold">
-            👩‍💼
-          </div>
-          <div>
-            <div class="text-xs font-bold text-white">CAMILA (Asesora en Vivo)</div>
-            <div class="text-[10px] text-emerald-400 font-medium">● En línea · Responde al instante</div>
-          </div>
-        </div>
-        <button onclick="toggleChatModal()" class="text-slate-400 hover:text-white font-bold p-1">✕</button>
-      </div>
-
-      <div id="chatMessages" class="flex-1 p-4 space-y-3 overflow-y-auto bg-slate-950 text-xs custom-scrollbar">
-        <div class="flex justify-start">
-          <div class="bg-slate-900 border border-slate-800 text-slate-200 p-3 rounded-2xl rounded-bl-xs leading-relaxed">
-            ¡Hola! Qué gusto saludarte, soy CAMILA de Academia Digital de Creadores & Hotmart Pro. ¿En qué te puedo orientar hoy para que elijas la mejor opción?
-          </div>
-        </div>
-      </div>
-
-      <div class="p-3 bg-slate-950 border-t border-slate-800 flex gap-2">
-        <input type="text" id="chatInput" placeholder="Escribe tu consulta o duda..." onkeypress="if(event.key==='Enter') sendChatMessage()" class="flex-1 bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none">
-        <button onclick="sendChatMessage()" class="bg-indigo-600 hover:bg-indigo-500 text-white px-4 py-2 rounded-xl text-xs font-semibold">
-          <i class="fa-solid fa-paper-plane"></i>
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- MODAL DE CHECKOUT & VALIDACIÓN INMEDIATA -->
-  <div id="checkoutModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
-    <div class="bg-slate-900 border border-slate-800 rounded-2xl max-w-sm w-full p-6 space-y-4 shadow-2xl">
-      <div class="flex items-center justify-between border-b border-slate-800 pb-2">
-        <h3 class="text-sm font-bold text-white">Despacho Digital Inmediato</h3>
-        <button onclick="closeCheckout()" class="text-slate-400 hover:text-white">✕</button>
-      </div>
-      <div class="space-y-2">
-        <div id="checkoutTitle" class="text-xs font-bold text-indigo-300"></div>
-        <div id="checkoutPrice" class="text-xl font-mono font-extrabold text-emerald-400"></div>
-        <input type="email" id="buyerEmail" placeholder="Tu correo para la entrega" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white" value="cliente@gmail.com">
-      </div>
-      <button onclick="simulateOrderSuccess()" class="w-full py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs rounded-xl shadow-lg shadow-emerald-600/30">
-        Confirmar y Descargar (&lt; 3 seg)
-      </button>
-      <div id="deliveryBox" class="hidden p-3 rounded-xl bg-emerald-950/40 border border-emerald-500/40 text-[11px] text-emerald-300 space-y-1">
-        <div class="font-bold">✓ ¡Pago verificado en 1.4s!</div>
-        <div class="text-[10px] text-slate-300 font-mono">Licencia única sellada para tu email.</div>
-        <a id="downloadLink" href="#" class="block text-center py-1.5 mt-2 bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg font-bold">
-          Descargar Archivo Ahora
-        </a>
-      </div>
-    </div>
-  </div>
-
-  <!-- MODAL OCULTO DEL ADMINISTRADOR (PIN MAESTRO) -->
-  <div id="adminSecretModal" class="fixed inset-0 bg-slate-950/90 backdrop-blur-md z-50 hidden flex items-center justify-center p-4">
-    <div class="bg-slate-900 border border-slate-800 rounded-2xl max-w-sm w-full p-6 space-y-4 shadow-2xl ring-1 ring-amber-500/30">
-      <div class="flex items-center justify-between border-b border-slate-800 pb-2">
-        <div class="flex items-center gap-2">
-          <i class="fa-solid fa-shield-halved text-amber-400"></i>
-          <h3 class="text-sm font-bold text-white">Centro de Control Oculto</h3>
-        </div>
-        <button onclick="closeAdminSecretModal()" class="text-slate-400 hover:text-white">✕</button>
-      </div>
-      <p class="text-xs text-slate-300 leading-relaxed">
-        Ingresa el PIN de seguridad del Administrador para gestionar perfiles, precios, bloqueos y exportación.
-      </p>
-      <div>
-        <label class="text-[11px] font-semibold text-slate-400 block mb-1">PIN Secreto:</label>
-        <input type="password" id="secretPinInput" placeholder="2026" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-center text-white font-mono font-bold tracking-widest text-base">
-      </div>
-      <div id="secretPinError" class="text-[11px] text-rose-400 hidden">PIN incorrecto. (Por defecto: 2026)</div>
-      <div class="flex gap-2 pt-2">
-        <button onclick="closeAdminSecretModal()" class="w-1/2 py-2 bg-slate-800 text-slate-300 text-xs font-semibold rounded-xl">Cancelar</button>
-        <button onclick="verifySecretPin()" class="w-1/2 py-2 bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold rounded-xl shadow-md shadow-amber-600/30">Ingresar</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- SCRIPT CLIENTE & SECRET SHORTCUT -->
   <script>
-    let clickCount = 0;
-    const MASTER_PIN = "2026";
+    const menuButton = document.getElementById("menuButton");
+    const menu = document.getElementById("menu");
+    const chatForm = document.getElementById("chatForm");
+    const userInput = document.getElementById("userInput");
+    const messages = document.getElementById("messages");
 
-    function handleAdminSecretClick() {
-      clickCount++;
-      if (clickCount >= 3) {
-        clickCount = 0;
-        openAdminSecretModal();
-      }
-    }
-
-    // Atajo de teclado secreto: Ctrl + Shift + A
-    document.addEventListener('keydown', function(e) {
-      if ((e.ctrlKey || e.metaKey) && e.shiftKey && (e.key === 'A' || e.key === 'a')) {
-        e.preventDefault();
-        openAdminSecretModal();
-      }
+    menuButton.addEventListener("click", () => {
+      menu.classList.toggle("open");
     });
 
-    if (window.location.hash === '#admin') {
-      openAdminSecretModal();
-    }
+    menu.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => menu.classList.remove("open"));
+    });
 
-    function openAdminSecretModal() {
-      document.getElementById('adminSecretModal').classList.remove('hidden');
-      document.getElementById('secretPinInput').focus();
-    }
+    chatForm.addEventListener("submit", (event) => {
+      event.preventDefault();
 
-    function closeAdminSecretModal() {
-      document.getElementById('adminSecretModal').classList.add('hidden');
-      document.getElementById('secretPinError').classList.add('hidden');
-    }
-
-    function verifySecretPin() {
-      const pin = document.getElementById('secretPinInput').value.trim();
-      if (pin === MASTER_PIN || pin === "2026" || pin === "ezrabot2026") {
-        alert("¡Acceso autorizado! Eres el administrador de " + "Academia Digital de Creadores & Hotmart Pro" + ".");
-        closeAdminSecretModal();
-      } else {
-        document.getElementById('secretPinError').classList.remove('hidden');
-      }
-    }
-
-    function toggleChatModal() {
-      document.getElementById('chatModal').classList.toggle('hidden');
-    }
-
-    function openChatWithProduct(title) {
-      toggleChatModal();
-      const input = document.getElementById('chatInput');
-      input.value = "Hola, quisiera consultar sobre " + decodeURIComponent(title);
-      sendChatMessage();
-    }
-
-    function sendChatMessage() {
-      const input = document.getElementById('chatInput');
-      const text = input.value.trim();
+      const text = userInput.value.trim();
       if (!text) return;
-      const box = document.getElementById('chatMessages');
-      box.innerHTML += '<div class="flex justify-end"><div class="bg-indigo-600 text-white p-2.5 rounded-2xl rounded-br-xs">' + text + '</div></div>';
-      input.value = '';
-      box.scrollTop = box.scrollHeight;
+
+      addMessage(text, "user");
+      userInput.value = "";
 
       setTimeout(() => {
-        let reply = "¡Totalmente! Con " + "Academia Digital de Creadores & Hotmart Pro" + " cuentas con entrega inmediata en tu WhatsApp en menos de 3 segundos y garantía incondicional de satisfacción.";
-        const lower = text.toLowerCase();
-        if (lower.includes("precio") || lower.includes("costo") || lower.includes("cuanto") || lower.includes("cuánto")) {
-          reply = "Nuestros productos inician desde $47 USD con entrega digital instantánea. ¿Te preparo el enlace de compra para enviártelo ahora mismo?";
-        } else if (lower.includes("descuento") || lower.includes("promo") || lower.includes("rebaja")) {
-          reply = "¡Hoy tienes un 10% de descuento especial de bienvenida! Puedes usar el cupón BIENVENIDO10 o abonar por transferencia directa.";
-        }
-        box.innerHTML += '<div class="flex justify-start"><div class="bg-slate-900 border border-slate-800 text-slate-200 p-2.5 rounded-2xl rounded-bl-xs leading-relaxed">' + reply + '</div></div>';
-        box.scrollTop = box.scrollHeight;
-      }, 500);
+        addMessage(getReply(text), "bot");
+      }, 400);
+    });
+
+    function addMessage(text, sender) {
+      const message = document.createElement("div");
+      message.className = sender === "user" ? "message user" : "message";
+      message.textContent = text;
+      messages.appendChild(message);
+      messages.scrollTop = messages.scrollHeight;
     }
 
-    let currentItem = {};
-    function startCheckout(id, title, price) {
-      currentItem = { id, title: decodeURIComponent(title), price };
-      document.getElementById('checkoutTitle').innerText = currentItem.title;
-      document.getElementById('checkoutPrice').innerText = '$' + price + ' USD';
-      document.getElementById('deliveryBox').classList.add('hidden');
-      document.getElementById('checkoutModal').classList.remove('hidden');
-    }
+    function getReply(text) {
+      const lowerText = text.toLowerCase();
 
-    function closeCheckout() {
-      document.getElementById('checkoutModal').classList.add('hidden');
-    }
+      if (lowerText.includes("acción") || lowerText.includes("aventura")) {
+        return "¡Buena elección! Busca cómics de superhéroes con mucha acción y aventuras épicas.";
+      }
 
-    function simulateOrderSuccess() {
-      const email = document.getElementById('buyerEmail').value || 'cliente@gmail.com';
-      const box = document.getElementById('deliveryBox');
-      box.classList.remove('hidden');
-      const link = document.getElementById('downloadLink');
-      link.innerText = "Descargar " + currentItem.title;
-      link.onclick = function() {
-        alert("¡Descarga iniciada! Archivo sellado con licencia para: " + email);
-      };
+      if (lowerText.includes("misterio")) {
+        return "¡El misterio es genial! Puedes buscar una historia detectivesca con pistas y giros inesperados.";
+      }
+
+      if (lowerText.includes("fantasía") || lowerText.includes("magia")) {
+        return "Te recomiendo explorar historias de fantasía con mundos mágicos, criaturas y héroes.";
+      }
+
+      return "¡Suena interesante! Cuéntame si prefieres acción, humor, misterio o fantasía para recomendarte una historia.";
     }
   </script>
 </body>

@@ -6,6 +6,9 @@
 <title>El Santuario de los Cómics — Cómics, manga y coleccionables</title>
 <meta name="description" content="El Santuario de los Cómics: cómics, manga, tomos, figuras y coleccionables. Pregunta por horarios, envíos, preventas y novedades." />
 <link rel="icon" href="logo.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
 <style>
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   :root{
@@ -19,52 +22,106 @@
     --texto:#ececf1;
     --gris:#9b9ba8;
     --radio:16px;
-    --fuente:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    --ui:"Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+    --brush:"Bangers","Impact","Arial Black",sans-serif;
   }
   html{scroll-behavior:smooth}
-  body{margin:0;background:var(--negro);color:var(--texto);font-family:var(--fuente);line-height:1.62;overflow-x:hidden}
+  body{margin:0;background:var(--negro);color:var(--texto);font-family:var(--ui);line-height:1.62;overflow-x:hidden}
   img{max-width:100%;display:block}
   a{color:inherit}
   .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
-  /* ---------- PORTADA ---------- */
-  .hero{
-    position:relative;min-height:92vh;display:flex;flex-direction:column;
-    align-items:center;justify-content:center;gap:26px;
-    padding:60px 20px 80px;text-align:center;isolation:isolate;overflow:hidden;
+  /* =========================================================
+     PORTADA — composición del logo
+     ========================================================= */
+  .portada{
+    position:relative;background:#fbfbfc;
+    padding:26px 16px 46px;display:flex;flex-direction:column;
+    align-items:center;gap:24px;overflow:hidden;
   }
-  .hero::before{
-    content:"";position:absolute;inset:0;z-index:-2;
-    background:
-      radial-gradient(58% 48% at 50% 36%, rgba(216,31,38,.45), transparent 70%),
-      radial-gradient(45% 42% at 88% 80%, rgba(216,31,38,.18), transparent 70%),
-      radial-gradient(42% 42% at 10% 80%, rgba(255,59,68,.12), transparent 70%),
-      linear-gradient(180deg,#0c0c10 0%,#08080a 72%);
+  .portada::after{
+    content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+    background-image:radial-gradient(rgba(0,0,0,.055) 1px,transparent 1px);
+    background-size:18px 18px;
   }
-  .hero::after{
-    content:"";position:absolute;inset:0;z-index:-1;opacity:.18;
-    background-image:radial-gradient(rgba(255,255,255,.4) 1px,transparent 1px);
-    background-size:26px 26px;
-    -webkit-mask-image:radial-gradient(52% 52% at 50% 45%,#000 15%,transparent 78%);
-    mask-image:radial-gradient(52% 52% at 50% 45%,#000 15%,transparent 78%);
-  }
-  .logo{
-    width:min(520px,84vw);height:auto;
-    filter:drop-shadow(0 26px 60px rgba(0,0,0,.75));
-    animation:flotar 7s ease-in-out infinite;
-  }
-  .logo-fallback{
-    display:none;width:min(520px,84vw);aspect-ratio:1/1;border-radius:50%;
-    background:radial-gradient(circle at 50% 40%,var(--rojo-2),var(--rojo-osc) 70%);
-    place-items:center;font-weight:900;font-size:clamp(22px,5vw,40px);
-    line-height:1.1;letter-spacing:.02em;padding:24px;text-shadow:0 3px 0 rgba(0,0,0,.5);
-  }
-  .sin-logo .logo{display:none}
-  .sin-logo .logo-fallback{display:grid}
-  @keyframes flotar{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
 
-  .tagline{max-width:620px;margin:0;color:var(--gris);font-size:clamp(15px,2.2vw,18px)}
-  .hero-botones{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+  .escenario{
+    position:relative;width:min(620px,92vw);aspect-ratio:1/1.04;
+    container-type:inline-size;
+  }
+
+  /* sol rojo */
+  .sol{
+    position:absolute;left:12%;top:2%;width:76%;aspect-ratio:1;border-radius:50%;
+    background:radial-gradient(circle at 50% 40%,#ea443c 0%,#d61a23 52%,#b40f18 80%,#8c0a12 100%);
+    box-shadow:0 22px 60px rgba(180,12,22,.25);
+    filter:saturate(1.05);
+  }
+  .sol::after{
+    content:"";position:absolute;inset:6%;border-radius:50%;
+    background:radial-gradient(circle at 38% 32%,rgba(255,255,255,.22),transparent 62%);
+  }
+
+  /* piezas svg */
+  .capa{position:absolute;height:auto;pointer-events:none}
+  .fuji{left:34%;top:37%;width:32%;opacity:.62;filter:grayscale(1) contrast(1.1)}
+  .torii{left:13%;top:20%;width:74%;filter:drop-shadow(0 14px 26px rgba(0,0,0,.28))}
+  .rama-izq{left:-9%;top:14%;width:54%;opacity:.95}
+  .rama-der{right:-9%;top:9%;width:52%;opacity:.95;transform:scaleX(-1)}
+
+  .tinta{position:absolute;border-radius:50%;filter:blur(16px);pointer-events:none}
+  .tinta-1{left:1%;top:24%;width:24%;height:24%;background:radial-gradient(circle,rgba(0,0,0,.42),transparent 70%)}
+  .tinta-2{right:2%;top:52%;width:22%;height:22%;background:radial-gradient(circle,rgba(0,0,0,.36),transparent 70%)}
+
+  /* lettering */
+  .marca{position:absolute;inset:0}
+  .linea{
+    position:absolute;white-space:nowrap;line-height:.84;font-family:var(--brush);
+    color:#fff;font-weight:400;letter-spacing:.012em;
+    -webkit-text-stroke:.062em #0b0b0b;
+    paint-order:stroke fill;
+    text-shadow:
+      .018em .02em 0 rgba(11,11,11,.95),
+      -.016em -.016em 0 rgba(11,11,11,.95),
+      .022em -.014em 0 rgba(11,11,11,.95),
+      -.02em .018em 0 rgba(11,11,11,.95),
+      0 .085em .12em rgba(0,0,0,.32);
+  }
+  .el{left:43%;top:-1.5%;font-size:12.5cqw;transform:translateX(-50%) rotate(-9deg) skewX(-6deg)}
+  .santuario{
+    left:50%;top:9.5%;font-size:17cqw;transform:translateX(-50%) rotate(-3.4deg) skewX(-4deg);
+    text-shadow:
+      .018em .02em 0 rgba(11,11,11,.95),
+      -.016em -.016em 0 rgba(11,11,11,.95),
+      .022em -.014em 0 rgba(11,11,11,.95),
+      -.02em .018em 0 rgba(11,11,11,.95),
+      0 .085em .12em rgba(0,0,0,.32),
+      0 0 .12em rgba(200,16,26,.45);
+  }
+  .de{left:47%;top:44.5%;font-size:9.5cqw;transform:translateX(-50%) rotate(-7deg) skewX(-6deg)}
+  .los{left:55%;top:54.5%;font-size:9.5cqw;transform:translateX(-50%) rotate(-4deg) skewX(-6deg)}
+  .comics{
+    left:50%;top:70%;font-size:20.5cqw;transform:translateX(-50%) rotate(1.8deg) skewX(-5deg);
+    text-shadow:
+      .018em .02em 0 rgba(11,11,11,.95),
+      -.016em -.016em 0 rgba(11,11,11,.95),
+      .022em -.014em 0 rgba(11,11,11,.95),
+      -.02em .018em 0 rgba(11,11,11,.95),
+      0 .085em .12em rgba(0,0,0,.32),
+      0 0 .12em rgba(200,16,26,.45);
+  }
+
+  /* si existe logo.png real, se usa ese */
+  .logo-real{display:none;width:min(620px,92vw);height:auto}
+  body.con-logo-real .logo-real{display:block}
+  body.con-logo-real .escenario{display:none}
+
+  .portada-cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;position:relative;z-index:2}
+  .portada-txt{max-width:560px;text-align:center;color:#5b5b66;margin:0;font-size:clamp(14px,2.1vw,16px);position:relative;z-index:2}
+
+  /* =========================================================
+     BOTONES
+     ========================================================= */
   .btn{
     display:inline-flex;align-items:center;gap:9px;cursor:pointer;
     padding:14px 26px;border-radius:999px;border:1px solid transparent;
@@ -77,15 +134,14 @@
     box-shadow:0 14px 34px rgba(216,31,38,.4);
   }
   .btn-primario:hover{box-shadow:0 18px 44px rgba(216,31,38,.55)}
-  .btn-fantasma{background:rgba(255,255,255,.04);border-color:var(--borde);color:var(--texto)}
-  .btn-fantasma:hover{background:rgba(255,255,255,.09)}
+  .btn-fantasma{background:#fff;border-color:#e2e2e8;color:#1a1a22;box-shadow:0 4px 14px rgba(0,0,0,.06)}
+  .btn-fantasma:hover{background:#f4f4f7}
 
-  /* ---------- SECCIONES ---------- */
+  /* =========================================================
+     SECCIONES
+     ========================================================= */
   .seccion{max-width:1080px;margin:0 auto;padding:76px 20px}
-  .seccion h2{
-    font-size:clamp(23px,3.6vw,34px);margin:0 0 10px;line-height:1.2;
-    letter-spacing:-.01em;
-  }
+  .seccion h2{font-size:clamp(23px,3.6vw,34px);margin:0 0 10px;line-height:1.2;letter-spacing:-.01em}
   .seccion .sub{color:var(--gris);margin:0 0 34px;max-width:600px}
   .grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(232px,1fr))}
   .card{
@@ -102,12 +158,11 @@
   .dato{display:flex;gap:12px;align-items:flex-start;font-size:15px}
   .dato strong{display:block;font-size:13px;color:var(--rojo-2);letter-spacing:.06em;text-transform:uppercase}
 
-  footer{
-    border-top:1px solid var(--borde);padding:36px 20px 110px;text-align:center;
-    color:var(--gris);font-size:13.5px;
-  }
+  footer{border-top:1px solid var(--borde);padding:36px 20px 110px;text-align:center;color:var(--gris);font-size:13.5px}
 
-  /* ---------- CHAT ---------- */
+  /* =========================================================
+     CHAT
+     ========================================================= */
   .fab{
     position:fixed;right:20px;bottom:20px;width:62px;height:62px;border-radius:50%;
     border:0;cursor:pointer;z-index:60;display:grid;place-items:center;color:#fff;
@@ -119,10 +174,7 @@
   .fab .icono-cerrar{display:none}
   .fab.activo .icono-chat{display:none}
   .fab.activo .icono-cerrar{display:block}
-  .fab::after{
-    content:"";position:absolute;inset:-6px;border-radius:50%;
-    border:2px solid rgba(216,31,38,.5);opacity:0;
-  }
+  .fab::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid rgba(216,31,38,.5);opacity:0}
   .fab.late::after{animation:pulso 2.2s ease-out infinite}
   @keyframes pulso{0%{opacity:.75;transform:scale(.9)}100%{opacity:0;transform:scale(1.35)}}
 
@@ -151,149 +203,281 @@
   .avatar img{width:100%;height:100%;object-fit:cover}
   .chat-cab .info{flex:1;min-width:0}
   .chat-cab .nombre{font-weight:700;font-size:14.5px;line-height:1.25}
-  .chat-cab .estado{
-    display:flex;align-items:center;gap:6px;font-size:12px;color:var(--gris);
-  }
+  .chat-cab .estado{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--gris)}
   .punto{width:7px;height:7px;border-radius:50%;background:#33d17a;box-shadow:0 0 8px #33d17a}
-  .cerrar{
-    background:transparent;border:0;color:var(--gris);cursor:pointer;
-    padding:8px;border-radius:9px;font-size:18px;line-height:1;
-  }
+  .cerrar{background:transparent;border:0;color:var(--gris);cursor:pointer;padding:8px;border-radius:9px;font-size:18px;line-height:1}
   .cerrar:hover{background:rgba(255,255,255,.08);color:#fff}
 
-  .cuerpo{
-    flex:1;overflow-y:auto;padding:16px 14px 6px;
-    display:flex;flex-direction:column;gap:9px;scroll-behavior:smooth;
-  }
+  .cuerpo{flex:1;overflow-y:auto;padding:16px 14px 6px;display:flex;flex-direction:column;gap:9px;scroll-behavior:smooth}
   .cuerpo::-webkit-scrollbar{width:8px}
   .cuerpo::-webkit-scrollbar-thumb{background:#2c2c37;border-radius:8px}
 
-  .msg{
-    max-width:85%;padding:10px 14px;border-radius:16px;font-size:14.5px;
-    white-space:pre-wrap;word-wrap:break-word;animation:subir .26s ease both;
-  }
-  .msg.bot{
-    align-self:flex-start;background:var(--humo);border:1px solid var(--borde);
-    border-bottom-left-radius:6px;color:var(--texto);
-  }
-  .msg.user{
-    align-self:flex-end;border-bottom-right-radius:6px;color:#fff;
-    background:linear-gradient(160deg,var(--rojo-2),var(--rojo-osc));
-  }
-  .msg.hora{
-    align-self:center;background:transparent;border:0;color:#6c6c78;
-    font-size:11.5px;letter-spacing:.04em;text-transform:uppercase;padding:4px 0;
-  }
+  .msg{max-width:85%;padding:10px 14px;border-radius:16px;font-size:14.5px;white-space:pre-wrap;word-wrap:break-word;animation:subir .26s ease both}
+  .msg.bot{align-self:flex-start;background:var(--humo);border:1px solid var(--borde);border-bottom-left-radius:6px;color:var(--texto)}
+  .msg.user{align-self:flex-end;border-bottom-right-radius:6px;color:#fff;background:linear-gradient(160deg,var(--rojo-2),var(--rojo-osc))}
+  .msg.hora{align-self:center;background:transparent;border:0;color:#6c6c78;font-size:11.5px;letter-spacing:.04em;text-transform:uppercase;padding:4px 0}
   @keyframes subir{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 
-  .escribiendo{
-    align-self:flex-start;background:var(--humo);border:1px solid var(--borde);
-    border-radius:16px;border-bottom-left-radius:6px;padding:13px 16px;
-    display:flex;gap:5px;animation:subir .2s ease both;
-  }
-  .escribiendo span{
-    width:7px;height:7px;border-radius:50%;background:#7c7c8a;
-    animation:rebote 1.15s infinite ease-in-out;
-  }
+  .escribiendo{align-self:flex-start;background:var(--humo);border:1px solid var(--borde);border-radius:16px;border-bottom-left-radius:6px;padding:13px 16px;display:flex;gap:5px;animation:subir .2s ease both}
+  .escribiendo span{width:7px;height:7px;border-radius:50%;background:#7c7c8a;animation:rebote 1.15s infinite ease-in-out}
   .escribiendo span:nth-child(2){animation-delay:.16s}
   .escribiendo span:nth-child(3){animation-delay:.32s}
   @keyframes rebote{0%,60%,100%{transform:translateY(0);opacity:.45}30%{transform:translateY(-5px);opacity:1}}
 
   .chips{display:flex;gap:8px;padding:6px 14px 10px;overflow-x:auto;flex-wrap:nowrap}
   .chips::-webkit-scrollbar{display:none}
-  .chip{
-    flex:0 0 auto;background:rgba(255,255,255,.05);border:1px solid var(--borde);
-    color:var(--texto);font-size:12.5px;font-family:inherit;padding:8px 13px;
-    border-radius:999px;cursor:pointer;white-space:nowrap;transition:.18s;
-  }
+  .chip{flex:0 0 auto;background:rgba(255,255,255,.05);border:1px solid var(--borde);color:var(--texto);font-size:12.5px;font-family:inherit;padding:8px 13px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:.18s}
   .chip:hover{border-color:var(--rojo);background:rgba(216,31,38,.14)}
 
-  .entrada{
-    display:flex;gap:9px;align-items:flex-end;padding:10px 12px 12px;
-    border-top:1px solid var(--borde);background:#0e0e13;
-  }
-  .entrada textarea{
-    flex:1;resize:none;border:1px solid var(--borde);background:var(--humo);
-    color:var(--texto);font-family:inherit;font-size:14.5px;line-height:1.45;
-    padding:11px 14px;border-radius:14px;max-height:110px;min-height:44px;
-    outline:none;transition:border-color .18s;
-  }
+  .entrada{display:flex;gap:9px;align-items:flex-end;padding:10px 12px 12px;border-top:1px solid var(--borde);background:#0e0e13}
+  .entrada textarea{flex:1;resize:none;border:1px solid var(--borde);background:var(--humo);color:var(--texto);font-family:inherit;font-size:14.5px;line-height:1.45;padding:11px 14px;border-radius:14px;max-height:110px;min-height:44px;outline:none;transition:border-color .18s}
   .entrada textarea:focus{border-color:rgba(216,31,38,.7)}
   .entrada textarea::placeholder{color:#6c6c78}
-  .enviar{
-    width:44px;height:44px;flex:0 0 auto;border-radius:50%;border:0;cursor:pointer;
-    display:grid;place-items:center;color:#fff;
-    background:linear-gradient(160deg,var(--rojo-2),var(--rojo-osc));
-    transition:transform .16s,opacity .16s;
-  }
+  .enviar{width:44px;height:44px;flex:0 0 auto;border-radius:50%;border:0;cursor:pointer;display:grid;place-items:center;color:#fff;background:linear-gradient(160deg,var(--rojo-2),var(--rojo-osc));transition:transform .16s,opacity .16s}
   .enviar:hover{transform:scale(1.06)}
   .enviar:disabled{opacity:.4;cursor:not-allowed;transform:none}
 
+  /* =========================================================
+     MODAL DE CLAVE
+     ========================================================= */
+  .velo{position:fixed;inset:0;z-index:190;background:rgba(4,4,7,.82);backdrop-filter:blur(6px);display:none;place-items:center;padding:20px}
+  .velo.abierto{display:grid}
+  .caja-clave{width:min(380px,100%);background:var(--carbon);border:1px solid var(--borde);border-radius:18px;padding:26px 24px;box-shadow:0 30px 70px rgba(0,0,0,.7)}
+  .caja-clave h3{margin:0 0 6px;font-size:18px}
+  .caja-clave p{margin:0 0 18px;color:var(--gris);font-size:13.5px}
+  .caja-clave input{width:100%;padding:13px 15px;border-radius:12px;border:1px solid var(--borde);background:var(--humo);color:#fff;font-family:inherit;font-size:15px;outline:none;letter-spacing:.24em}
+  .caja-clave input:focus{border-color:var(--rojo)}
+  .caja-clave .fila{margin-top:14px;display:flex;gap:10px}
+  .caja-clave .error{color:#ff6b73;font-size:13px;min-height:18px;margin-top:10px}
+
+  /* =========================================================
+     PANEL SECRETO
+     ========================================================= */
+  .panel{
+    position:fixed;inset:0;z-index:200;background:#0b0b0f;
+    display:none;flex-direction:column;
+  }
+  .panel.abierto{display:flex}
+
+  .panel-cab{
+    display:flex;align-items:center;justify-content:space-between;gap:14px;
+    padding:14px 18px;border-bottom:1px solid var(--borde);
+    background:linear-gradient(180deg,#131319,#0b0b0f);
+  }
+  .panel-titulo{display:flex;align-items:center;gap:9px;font-weight:700;font-size:14.5px}
+  .punto-verde{width:9px;height:9px;border-radius:50%;background:#33d17a;box-shadow:0 0 10px #33d17a}
+  .panel-acciones{display:flex;align-items:center;gap:10px}
+  .pill{font-size:12px;color:var(--gris);border:1px solid var(--borde);border-radius:999px;padding:5px 12px}
+  .btn-mini{
+    background:rgba(255,255,255,.06);border:1px solid var(--borde);color:var(--texto);
+    font-family:inherit;font-size:13px;padding:8px 15px;border-radius:10px;cursor:pointer;transition:.16s;
+  }
+  .btn-mini:hover{background:rgba(255,255,255,.12)}
+  .btn-mini.rojo{background:rgba(216,31,38,.16);border-color:rgba(216,31,38,.5);color:#ff8b91}
+  .btn-mini.rojo:hover{background:rgba(216,31,38,.28)}
+
+  .panel-cuerpo{flex:1;display:flex;min-height:0}
+
+  .panel-menu{
+    width:224px;flex:0 0 auto;border-right:1px solid var(--borde);
+    padding:14px 10px;display:flex;flex-direction:column;gap:4px;background:#0d0d12;
+  }
+  .tab{
+    display:flex;align-items:center;gap:9px;width:100%;text-align:left;
+    background:transparent;border:0;color:var(--gris);font-family:inherit;
+    font-size:13.5px;padding:11px 13px;border-radius:10px;cursor:pointer;transition:.16s;
+  }
+  .tab:hover{background:rgba(255,255,255,.05);color:var(--texto)}
+  .tab.activo{background:rgba(216,31,38,.16);color:#fff;box-shadow:inset 2px 0 0 var(--rojo-2)}
+
+  .panel-vista{flex:1;overflow-y:auto;padding:26px 28px 60px}
+  .panel-vista::-webkit-scrollbar{width:9px}
+  .panel-vista::-webkit-scrollbar-thumb{background:#26262f;border-radius:9px}
+
+  .vista{display:none}
+  .vista.activa{display:block;animation:subir .22s ease both;max-width:760px}
+
+  .vista h3{margin:0 0 6px;font-size:19px}
+  .vista .ayuda{margin:0 0 24px;color:var(--gris);font-size:13.5px}
+
+  .campo{margin-bottom:18px}
+  .campo label{display:block;font-size:12.5px;font-weight:600;color:#c9c9d4;margin-bottom:7px;letter-spacing:.03em;text-transform:uppercase}
+  .campo input[type=text],.campo input[type=password],.campo textarea{
+    width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--borde);
+    background:var(--humo);color:var(--texto);font-family:inherit;font-size:14.5px;
+    outline:none;transition:border-color .16s;resize:vertical;
+  }
+  .campo input:focus,.campo textarea:focus{border-color:rgba(216,31,38,.75)}
+  .campo .pista{font-size:12px;color:#6c6c78;margin-top:6px}
+
+  .fila-acciones{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:6px}
+  .estado-msg{font-size:13px;color:#33d17a}
+
+  /* lista de diálogos */
+  .lista{display:flex;flex-direction:column;gap:12px}
+  .item{
+    background:var(--carbon);border:1px solid var(--borde);border-radius:14px;
+    padding:16px 18px;transition:border-color .16s;
+  }
+  .item:hover{border-color:rgba(216,31,38,.4)}
+  .item.pausado{opacity:.5}
+  .item-top{display:flex;justify-content:space-between;gap:14px;align-items:flex-start}
+  .item-pregunta{font-weight:600;font-size:14.5px;line-height:1.35}
+  .item-claves{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+  .clave-tag{font-size:11px;background:rgba(255,255,255,.06);border:1px solid var(--borde);color:#b9b9c6;padding:3px 8px;border-radius:999px}
+  .item-burbujas{margin-top:11px;display:flex;flex-direction:column;gap:6px}
+  .burbuja{
+    font-size:13px;color:#c9c9d4;background:var(--humo);border:1px solid var(--borde);
+    border-radius:10px 10px 10px 3px;padding:8px 12px;line-height:1.45;
+  }
+  .item-botones{display:flex;gap:7px;margin-top:13px;flex-wrap:wrap}
+  .vacio{color:#6c6c78;font-size:14px;text-align:center;padding:52px 20px;border:1px dashed var(--borde);border-radius:14px}
+
+  /* temas base */
+  .base-item{background:var(--carbon);border:1px solid var(--borde);border-radius:14px;padding:15px 18px;margin-bottom:10px}
+  .base-item h4{margin:0 0 6px;font-size:14px;color:#ff8b91;letter-spacing:.04em;text-transform:uppercase}
+  .base-item p{margin:0 0 8px;font-size:13.5px;color:#c9c9d4}
+
+  @media (max-width:760px){
+    .panel-menu{width:100%;flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--borde);padding:10px}
+    .tab{white-space:nowrap;width:auto}
+    .panel-cuerpo{flex-direction:column}
+    .panel-vista{padding:20px 16px 60px}
+  }
+
   @media (max-width:520px){
-    .chat{
-      right:0;left:0;bottom:0;width:100%;height:88vh;height:88dvh;
-      border-radius:20px 20px 0 0;border-left:0;border-right:0;border-bottom:0;
-    }
+    .chat{right:0;left:0;bottom:0;width:100%;height:88vh;height:88dvh;border-radius:20px 20px 0 0;border-left:0;border-right:0;border-bottom:0}
     .fab{bottom:16px;right:16px}
     footer{padding-bottom:96px}
   }
-  @media (prefers-reduced-motion:reduce){
-    *{animation:none!important;transition:none!important}
-  }
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
 <!-- ================= PORTADA ================= -->
-<header class="hero" id="inicio">
+<header class="portada" id="inicio">
   <h1 class="sr-only">El Santuario de los Cómics — cómics, manga y coleccionables</h1>
 
-  <img src="logo.png" alt="El Santuario de los Cómics" class="logo"
-       onerror="this.parentNode.classList.add('sin-logo')" />
-  <div class="logo-fallback" aria-hidden="true">EL SANTUARIO<br>DE LOS CÓMICS</div>
+  <!-- Composición dibujada (se oculta si subes logo.png) -->
+  <div class="escenario" aria-hidden="true">
+    <div class="sol"></div>
 
-  <p class="tagline">
+    <!-- Monte Fuji -->
+    <svg class="capa fuji" viewBox="0 0 200 120">
+      <path d="M4 118 L64 26 Q100 6 136 26 L196 118 Z" fill="#4a4a52"/>
+      <path d="M64 26 Q100 6 136 26 L120 52 Q100 60 80 52 Z" fill="#e9e9ee"/>
+      <path d="M100 8 L104 40 L96 44 L92 26 Z" fill="#f7f7fa" opacity=".9"/>
+    </svg>
+
+    <!-- Torii -->
+    <svg class="capa torii" viewBox="0 0 460 340">
+      <defs>
+        <linearGradient id="rojoTorii" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#7d0a0f"/>
+          <stop offset=".2" stop-color="#d81f26"/>
+          <stop offset=".46" stop-color="#ff5057"/>
+          <stop offset=".74" stop-color="#c4141c"/>
+          <stop offset="1" stop-color="#6c070c"/>
+        </linearGradient>
+        <linearGradient id="negroTorii" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#040404"/>
+          <stop offset=".45" stop-color="#3d3d3d"/>
+          <stop offset="1" stop-color="#040404"/>
+        </linearGradient>
+      </defs>
+
+      <!-- kasagi -->
+      <path d="M10 44 Q230 4 450 44 L450 84 Q230 40 10 84 Z" fill="url(#negroTorii)"/>
+      <!-- shimaki -->
+      <path d="M44 98 Q230 68 416 98 L416 124 Q230 94 44 124 Z" fill="url(#rojoTorii)" stroke="#0a0a0a" stroke-width="3.5" stroke-linejoin="round"/>
+      <!-- pilares -->
+      <path d="M110 124 L152 124 L141 298 L98 298 Z" fill="url(#rojoTorii)" stroke="#0a0a0a" stroke-width="3.5" stroke-linejoin="round"/>
+      <path d="M308 124 L350 124 L362 298 L319 298 Z" fill="url(#rojoTorii)" stroke="#0a0a0a" stroke-width="3.5" stroke-linejoin="round"/>
+      <!-- nuki -->
+      <path d="M68 170 Q230 152 392 170 L392 198 Q230 180 68 198 Z" fill="url(#rojoTorii)" stroke="#0a0a0a" stroke-width="3.5" stroke-linejoin="round"/>
+      <!-- bases -->
+      <path d="M94 298 L145 298 L143 328 L96 328 Z" fill="url(#negroTorii)"/>
+      <path d="M315 298 L366 298 L364 328 L317 328 Z" fill="url(#negroTorii)"/>
+      <!-- placa central -->
+      <rect x="196" y="130" width="68" height="44" rx="6" fill="#111" stroke="#e0222b" stroke-width="3"/>
+    </svg>
+
+    <!-- ramas de sakura -->
+    <svg class="capa rama-izq" viewBox="0 0 260 260">
+      <defs>
+        <g id="florSakura">
+          <circle cx="0" cy="-8" r="6.4"/><circle cx="7.6" cy="-2.5" r="6.4"/>
+          <circle cx="4.7" cy="6.5" r="6.4"/><circle cx="-4.7" cy="6.5" r="6.4"/>
+          <circle cx="-7.6" cy="-2.5" r="6.4"/>
+        </g>
+      </defs>
+      <path d="M-10 132 C 44 112, 76 76, 104 34" stroke="#0b0b0b" stroke-width="8" fill="none" stroke-linecap="round"/>
+      <path d="M24 120 C 54 130, 74 152, 82 186" stroke="#0b0b0b" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <path d="M60 92 C 40 74, 30 52, 30 30" stroke="#0b0b0b" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <use href="#florSakura" x="96" y="36" fill="#d81f26"/>
+      <use href="#florSakura" x="62" y="66" fill="#e5343a"/>
+      <use href="#florSakura" x="34" y="30" fill="#d81f26"/>
+      <use href="#florSakura" x="78" y="182" fill="#e5343a"/>
+      <use href="#florSakura" x="40" y="140" fill="#d81f26"/>
+      <use href="#florSakura" x="118" y="88" fill="#c9151d"/>
+      <use href="#florSakura" x="20" y="72" fill="#e5343a"/>
+    </svg>
+
+    <svg class="capa rama-der" viewBox="0 0 260 260">
+      <path d="M-10 118 C 48 100, 82 64, 112 22" stroke="#0b0b0b" stroke-width="8" fill="none" stroke-linecap="round"/>
+      <path d="M28 106 C 58 118, 78 142, 86 176" stroke="#0b0b0b" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <path d="M64 78 C 44 60, 34 38, 34 16" stroke="#0b0b0b" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <use href="#florSakura" x="104" y="24" fill="#d81f26"/>
+      <use href="#florSakura" x="70" y="54" fill="#e5343a"/>
+      <use href="#florSakura" x="38" y="18" fill="#d81f26"/>
+      <use href="#florSakura" x="82" y="172" fill="#e5343a"/>
+      <use href="#florSakura" x="44" y="128" fill="#d81f26"/>
+      <use href="#florSakura" x="126" y="76" fill="#c9151d"/>
+    </svg>
+
+    <div class="tinta tinta-1"></div>
+    <div class="tinta tinta-2"></div>
+
+    <!-- Lettering -->
+    <div class="marca">
+      <span class="linea el">EL</span>
+      <span class="linea santuario">SANTUARIO</span>
+      <span class="linea de">DE</span>
+      <span class="linea los">LOS</span>
+      <span class="linea comics">CÓMICOS</span>
+    </div>
+  </div>
+
+  <!-- Si subes logo.png al repo, se usa la imagen real y se oculta el dibujo -->
+  <img class="logo-real" src="logo.png" alt="El Santuario de los Cómics"
+       onload="document.body.classList.add('con-logo-real')" />
+
+  <p class="portada-txt">
     Cómics, manga, tomos y coleccionables. Un rincón para los que leen hasta el último panel —
     y para los que preguntan por la preventa antes de que exista.
   </p>
 
-  <div class="hero-botones">
+  <div class="portada-cta">
     <button class="btn btn-primario" onclick="abrirChat()">Hablar con el Santuario</button>
     <a class="btn btn-fantasma" href="#servicios">Ver qué tenemos</a>
   </div>
 </header>
 
-<!-- ================= SERVICIOS ================= -->
+<!-- ================= SECCIONES ================= -->
 <main>
   <section class="seccion" id="servicios">
     <h2>Lo que vas a encontrar</h2>
     <p class="sub">Todo lo que entra a la tienda pasa por curaduría: si no nos gustaría tenerlo en casa, no lo traemos.</p>
 
     <div class="grid">
-      <article class="card">
-        <div class="ico">📚</div>
-        <h3>Cómics y manga</h3>
-        <p>Tomos nuevos, tomos viejos que ya nadie encuentra y esa serie que dejaste a medias en 2014.</p>
-      </article>
-      <article class="card">
-        <div class="ico">🎯</div>
-        <h3>Preventas y apartados</h3>
-        <p>Te apartamos tu tomo antes de que salga. Pagas cuando llega, sin anticipos raros.</p>
-      </article>
-      <article class="card">
-        <div class="ico">📦</div>
-        <h3>Envíos a todo el país</h3>
-        <p>Embalados con cuidado real: bolsa, cartón y burbuja. Nada de tomos doblados por la esquina.</p>
-      </article>
-      <article class="card">
-        <div class="ico">🏮</div>
-        <h3>Eventos y firmas</h3>
-        <p>Torneos, presentaciones, firmas de autores y noches de lectura en la bodega de la tienda.</p>
-      </article>
+      <article class="card"><div class="ico">📚</div><h3>Cómics y manga</h3><p>Tomos nuevos, tomos viejos que ya nadie encuentra y esa serie que dejaste a medias en 2014.</p></article>
+      <article class="card"><div class="ico">🎯</div><h3>Preventas y apartados</h3><p>Te apartamos tu tomo antes de que salga. Pagas cuando llega, sin anticipos raros.</p></article>
+      <article class="card"><div class="ico">📦</div><h3>Envíos a todo el país</h3><p>Embalados con cuidado real: bolsa, cartón y burbuja. Nada de tomos doblados por la esquina.</p></article>
+      <article class="card"><div class="ico">🏮</div><h3>Eventos y firmas</h3><p>Torneos, presentaciones, firmas de autores y noches de lectura en la bodega de la tienda.</p></article>
     </div>
   </section>
 
-  <!-- ================= DATOS ================= -->
   <section class="seccion" id="contacto">
     <h2>El Santuario en corto</h2>
     <p class="sub">Y si algo no queda claro, pregúntale al asistente — está abajo a la derecha.</p>
@@ -351,9 +535,119 @@
   </form>
 </section>
 
+<!-- ================= MODAL DE CLAVE ================= -->
+<div class="velo" id="veloClave">
+  <form class="caja-clave" id="formClave">
+    <h3>🔒 Zona privada</h3>
+    <p>Este panel es solo para el dueño del Santuario.</p>
+    <input type="password" id="inputClave" placeholder="••••••••" autocomplete="current-password" />
+    <div class="error" id="errorClave"></div>
+    <div class="fila">
+      <button type="submit" class="btn-mini rojo" style="flex:1;padding:11px">Entrar</button>
+      <button type="button" class="btn-mini" id="cancelarClave">Cancelar</button>
+    </div>
+  </form>
+</div>
+
+<!-- ================= PANEL SECRETO ================= -->
+<div class="panel" id="panel" role="dialog" aria-modal="true" aria-label="Panel privado">
+  <header class="panel-cab">
+    <div class="panel-titulo"><span class="punto-verde"></span> Panel privado · Santuario</div>
+    <div class="panel-acciones">
+      <span class="pill" id="panelContador">0 diálogos</span>
+      <button class="btn-mini" id="panelCerrar">Salir</button>
+    </div>
+  </header>
+
+  <div class="panel-cuerpo">
+    <nav class="panel-menu">
+      <button class="tab activo" data-vista="nueva">✚ Nuevo diálogo</button>
+      <button class="tab" data-vista="lista">🗂 Mis diálogos</button>
+      <button class="tab" data-vista="base">📚 Temas base</button>
+      <button class="tab" data-vista="ajustes">⚙ Ajustes</button>
+    </nav>
+
+    <main class="panel-vista">
+      <!-- NUEVO -->
+      <section class="vista activa" id="vista-nueva">
+        <h3 id="formTitulo">Enseñarle algo nuevo al agente</h3>
+        <p class="ayuda">Escribe cómo lo preguntaría un cliente y cómo quieres que conteste. Si pones varias líneas en la respuesta, saldrán como mensajes separados.</p>
+
+        <form id="formDialogo">
+          <div class="campo">
+            <label for="dPregunta">Lo que escribe el cliente</label>
+            <input type="text" id="dPregunta" placeholder="Ej: ¿Tienen el tomo 3 de Chainsaw Man?" required />
+          </div>
+
+          <div class="campo">
+            <label for="dClaves">Palabras clave</label>
+            <input type="text" id="dClaves" placeholder="chainsaw, tomo 3, chainsaw man" />
+            <div class="pista">Sepáralas con comas. Si lo dejas vacío se generan solas.</div>
+          </div>
+
+          <div class="campo">
+            <label for="dRespuesta">Respuesta (una línea = un mensaje)</label>
+            <textarea id="dRespuesta" rows="6" required
+              placeholder="Sí, lo tenemos en existencia y nos quedan dos copias.&#10;¿Te lo aparto a tu nombre?"></textarea>
+          </div>
+
+          <div class="fila-acciones">
+            <button type="submit" class="btn-mini rojo" style="padding:11px 20px">Guardar diálogo</button>
+            <button type="button" class="btn-mini" id="dLimpiar">Limpiar</button>
+            <span class="estado-msg" id="dEstado"></span>
+          </div>
+        </form>
+      </section>
+
+      <!-- LISTA -->
+      <section class="vista" id="vista-lista">
+        <h3>Diálogos que le has enseñado</h3>
+        <p class="ayuda">Estos tienen prioridad sobre los temas base. Puedes editarlos, pausarlos o eliminarlos.</p>
+        <div class="lista" id="listaDialogos"></div>
+      </section>
+
+      <!-- BASE -->
+      <section class="vista" id="vista-base">
+        <h3>Temas que ya trae el agente</h3>
+        <p class="ayuda">Estos vienen escritos en el código. Si quieres cambiarlos, crea un diálogo nuevo con la misma intención: el tuyo gana.</p>
+        <div id="listaBase"></div>
+      </section>
+
+      <!-- AJUSTES -->
+      <section class="vista" id="vista-ajustes">
+        <h3>Ajustes</h3>
+        <p class="ayuda">Respalda tu entrenamiento antes de cambiar de navegador o limpiar datos.</p>
+
+        <div class="campo">
+          <label for="dExportar">Respaldo</label>
+          <div class="fila-acciones">
+            <button type="button" class="btn-mini" id="btnExportar">⬇ Descargar JSON</button>
+            <button type="button" class="btn-mini" id="btnImportar">⬆ Importar JSON</button>
+            <input type="file" id="archivoImportar" accept="application/json" hidden />
+          </div>
+          <div class="pista" id="estadoAjustes" style="margin-top:10px"></div>
+        </div>
+
+        <div class="campo" style="margin-top:32px">
+          <label for="dNuevaClave">Cambiar contraseña</label>
+          <input type="password" id="dNuevaClave" placeholder="Nueva contraseña" />
+          <div class="fila-acciones">
+            <button type="button" class="btn-mini" id="btnCambiarClave" style="margin-top:10px">Guardar contraseña</button>
+          </div>
+        </div>
+
+        <div class="campo" style="margin-top:32px">
+          <label style="color:#ff8b91">Zona de riesgo</label>
+          <button type="button" class="btn-mini rojo" id="btnBorrarTodo">Borrar todos los diálogos aprendidos</button>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+
 <script>
 /* =========================================================
-   1. DATOS DEL NEGOCIO  ← edita solo este bloque
+   1. DATOS DEL NEGOCIO
    ========================================================= */
 const NEGOCIO = {
   nombre:    "El Santuario de los Cómics",
@@ -366,10 +660,7 @@ const NEGOCIO = {
 };
 
 /* =========================================================
-   2. CEREBRO DEL AGENTE
-   Cada bloque: keys = palabras que lo activan (sin acentos, minúsculas)
-                r = variantes de respuesta. Un array dentro = varios globos
-                    seguidos, para que no conteste todo en un solo bloque.
+   2. CONOCIMIENTO BASE DEL AGENTE
    ========================================================= */
 const BASE = [
   {
@@ -378,13 +669,12 @@ const BASE = [
     r:[
       ["¡Hola! 👋 Qué gusto tenerte por aquí.","¿Buscas algo en especial o vienes a cotorrear de cómics?"],
       ["¡Buenas! ¿Cómo va todo? Cuéntame qué andas buscando hoy."],
-      ["¡Hey! Bienvenido al Santuario 🏮 ¿Te ayudo con algo en concreto o le damos una vuelta al catálogo?"],
-      ["¡Qué tal! Pasa, estás en tu casa. ¿Qué se te ofrece?"]
+      ["¡Hey! Bienvenido al Santuario 🏮 ¿Te ayudo con algo en concreto o le damos una vuelta al catálogo?"]
     ]
   },
   {
     id:"horario",
-    keys:["horario","abren","abierto","cierran","a que hora","que hora","domingo","sabado","festivo","puente","esta abierto"],
+    keys:["horario","abren","abierto","cierran","a que hora","que hora","domingo","sabado","festivo","puente"],
     r:[
       ["Abrimos "+NEGOCIO.horario+".","Los festivos a veces ajustamos, así que si vienes en puente mejor nos escribes antes y te confirmo."],
       ["De 11 a 8 de lunes a sábado, sin cerrar a medio día.","Los domingos abrimos más tarde, a las 12. ¿Piensas caer por acá pronto?"],
@@ -418,7 +708,7 @@ const BASE = [
   },
   {
     id:"novedades",
-    keys:["novedad","novedades","nuevo","nuevos","llego","llegaron","catalogo","tienen","tienes","stock","disponible","disponibles","tomo","tomos","manga","comic","comics","coleccionable","figura","figuras","que venden","que manejan"],
+    keys:["novedad","novedades","nuevo","nuevos","llego","llegaron","catalogo","tienen","tienes","stock","disponible","disponibles","tomo","tomos","manga","comic","comics","coleccionable","figura","figuras"],
     r:[
       ["Mira, novedades entran cada semana — sobre todo los miércoles, que es cuando salen los tomos nuevos.","¿Hay alguna serie en particular que estés cazando? Así te digo si la tenemos o si te la aparto en preventa."],
       ["Tenemos de todo un poco: shonen, seinen, cómic americano, novela gráfica y algo de editorial independiente.","Dime qué género te late y te tiro nombres concretos en vez de marearte con el catálogo entero."],
@@ -451,7 +741,7 @@ const BASE = [
   },
   {
     id:"devoluciones",
-    keys:["devolucion","devoluciones","devolver","cambiar","cambio","garantia","defectuoso","maltratado","venia roto","llego roto"],
+    keys:["devolucion","devoluciones","devolver","cambiar","cambio","garantia","defectuoso","maltratado","llego roto","venia roto"],
     r:[
       ["Si llega maltratado o viene de imprenta, lo cambiamos sin discutir — solo tráelo con el ticket, o mándame foto si fue envío.","Lo único que no aplica es en tomos ya abiertos y leídos, eso sí."],
       ["Tienes 15 días para cambios por defecto de fábrica, con ticket. Si fue por paquetería, con una foto arreglamos todo por mensaje."]
@@ -460,13 +750,11 @@ const BASE = [
   {
     id:"membresia",
     keys:["membresia","club","puntos","lealtad","socio","tarjeta de cliente","programa"],
-    r:[
-      ["Tenemos el Club Santuario: acumulas un punto por cada 100 pesos y a los 50 puntos te llevas un tomo a elección.","Es gratis, solo pides tu tarjeta en el mostrador la próxima vez que vengas."]
-    ]
+    r:[["Tenemos el Club Santuario: acumulas un punto por cada 100 pesos y a los 50 puntos te llevas un tomo a elección.","Es gratis, solo pides tu tarjeta en el mostrador la próxima vez que vengas."]]
   },
   {
     id:"online",
-    keys:["comprar","carrito","pagina","web","tienda en linea","pedido","pedidos","rastrear","seguimiento","mi orden","folio","cuando llega mi"],
+    keys:["comprar","carrito","pagina","tienda en linea","pedido","pedidos","rastrear","seguimiento","mi orden","folio","cuando llega mi"],
     r:[
       ["Puedes pedir por aquí mismo o por WhatsApp y te lo mandamos. Si ya hiciste un pedido, pásame tu folio y te digo en qué va."],
       ["Compramos igual en línea que en tienda: me dices qué quieres, te paso el total con envío y listo. ¿Ya tienes un pedido en curso?"]
@@ -474,21 +762,17 @@ const BASE = [
   },
   {
     id:"mayoreo",
-    keys:["mayoreo","distribuidor","reventa","al por mayor","por volumen","tienda"],
-    r:[
-      ["Sí manejamos mayoreo desde 20 piezas, con precio especial. Escríbenos a "+NEGOCIO.correo+" contándonos qué títulos y cantidades, y te armamos la cotización."]
-    ]
+    keys:["mayoreo","distribuidor","reventa","al por mayor","por volumen"],
+    r:[["Sí manejamos mayoreo desde 20 piezas, con precio especial. Escríbenos a "+NEGOCIO.correo+" contándonos qué títulos y cantidades, y te armamos la cotización."]]
   },
   {
     id:"empleo",
-    keys:["trabajo","empleo","vacante","vacantes","contratan","contratando","curriculum","currículum","bolsa de trabajo"],
-    r:[
-      ["De vez en cuando sí andamos buscando gente — sobre todo si sabes de cómics y no te da miedo el inventario.","Manda tu CV a "+NEGOCIO.correo+" y lo dejamos en la lista para la próxima vacante."]
-    ]
+    keys:["trabajo","empleo","vacante","vacantes","contratan","contratando","curriculum","bolsa de trabajo"],
+    r:[["De vez en cuando sí andamos buscando gente — sobre todo si sabes de cómics y no te da miedo el inventario.","Manda tu CV a "+NEGOCIO.correo+" y lo dejamos en la lista para la próxima vacante."]]
   },
   {
     id:"quienes",
-    keys:["quienes son","quienes somos","sobre ustedes","historia","que es el santuario","de donde son","cuanto llevan","quien esta detras"],
+    keys:["quienes son","quienes somos","sobre ustedes","historia","que es el santuario","de donde son","cuanto llevan"],
     r:[
       ["Somos una tienda de barrio que creció: empezamos con una mesa de saldos y hoy tenemos el local lleno de tomos.","La idea sigue siendo la misma — que encuentres eso que llevas años buscando, y que no te cueste un riñón."],
       ["El Santuario nació de tres amigos que se peleaban por los tomos. Hoy es tienda, punto de reunión y excusa para no irse a casa temprano."]
@@ -496,7 +780,7 @@ const BASE = [
   },
   {
     id:"bot",
-    keys:["bot","robot","humano","persona real","eres real","eres una ia","inteligencia artificial","maquina","hablo con alguien","gente real","eres una persona"],
+    keys:["bot","robot","humano","persona real","eres real","eres una ia","inteligencia artificial","maquina","hablo con alguien","eres una persona"],
     r:[
       ["Jajaja, me preguntan mucho eso. Soy el asistente del Santuario: contesto al instante, pero sí, soy un programa.","Igual trato de no sonar a robot aburrido. Y si prefieres hablar con alguien del equipo, escríbenos al "+NEGOCIO.telefono+" y te pasan con quien atiende la sucursal 🙂"],
       ["Soy el asistente virtual de la tienda, no una persona 😅","Pero para cosas de pedidos, apartados o reclamos, mejor te paso con el equipo: "+NEGOCIO.telefono+". Ahí sí te contesta alguien de carne y hueso."]
@@ -504,7 +788,7 @@ const BASE = [
   },
   {
     id:"gracias",
-    keys:["gracias","mil gracias","se agradece","te agradezco","muy amable","perfecto gracias"],
+    keys:["gracias","mil gracias","se agradece","te agradezco","muy amable"],
     r:[
       ["¡Con gusto! Cualquier cosa me silbas."],
       ["Para eso estoy 🙂 Que disfrutes la lectura."],
@@ -513,7 +797,7 @@ const BASE = [
   },
   {
     id:"despedida",
-    keys:["adios","hasta luego","bye","nos vemos","me voy","chao","hasta pronto","buenas noches me voy"],
+    keys:["adios","hasta luego","bye","nos vemos","me voy","chao","hasta pronto"],
     r:[
       ["¡Nos vemos! Pásate cuando quieras, aquí seguimos 🏮"],
       ["Va, cuídate. Y no dejes el tomo a medias, eh."],
@@ -532,67 +816,51 @@ const FALLBACK = [
 const REACCIONES = ["Ah, oye... ","Mira, ","Va, te cuento: ","Claro, ","A ver... "];
 
 /* =========================================================
-   3. UTILIDADES "HUMANAS"
+   3. UTILIDADES
    ========================================================= */
 const $ = s => document.querySelector(s);
-const cuerpo   = $("#cuerpo");
-const chat     = $("#chat");
-const fab      = $("#fab");
-const form     = $("#formChat");
-const input    = $("#texto");
-const btnEnviar= $("#btnEnviar");
-
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const alAzar = arr => arr[Math.floor(Math.random() * arr.length)];
-const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const clamp = (v,a,b) => Math.max(a, Math.min(b,v));
 
-const estado = {
-  abierto:false,
-  ocupado:false,
-  nombre:null,
-  ultimoTema:null,
-  ultimoIndice:null,
-  ultimaReaccion:-1,
-  saludos:0
-};
-
-/* sin acentos, minúsculas, sin signos */
 function normalizar(t){
   return (t || "").toLowerCase()
     .normalize("NFD").replace(/[\u0300-\u036f]/g,"")
-    .replace(/[¿?¡!.,;:()"'¡]/g," ")
+    .replace(/[¿?¡!.,;:()"']/g," ")
     .replace(/\s+/g," ").trim();
 }
 
-/* cuánto "tardaría" escribiendo: se siente humano, no instantáneo */
-function tiempoEscritura(txt){
-  const base = 340 + txt.length * 15;
-  return clamp(base + Math.random() * 430, 480, 2900);
-}
+const STOP = new Set(("que como cual cuales donde cuando porque para con los las del una uno unos unas por mas pero este esta estos estas hay tienen tienes puedo puede usted ustedes hola buenas quiero quisiera saber sobre son el la de en y o a mi me te se lo al su tu les nos eso esto algo").split(" "));
 
-function horaActual(){
-  return new Date().toLocaleTimeString("es-MX",{hour:"2-digit",minute:"2-digit"});
-}
+const estado = {
+  abierto:false, ocupado:false, nombre:null,
+  ultimoTema:null, ultimoIndice:null, ultimaReaccion:-1
+};
 
 /* =========================================================
-   4. RENDER DEL CHAT
+   4. CHAT — render
    ========================================================= */
+const cuerpo    = $("#cuerpo");
+const chat      = $("#chat");
+const fab       = $("#fab");
+const form      = $("#formChat");
+const input     = $("#texto");
+const btnEnviar = $("#btnEnviar");
+
 function pintar(texto, quien){
   const div = document.createElement("div");
   div.className = "msg " + quien;
-  div.textContent = texto;              // textContent = seguro ante HTML
+  div.textContent = texto;
   cuerpo.appendChild(div);
   cuerpo.scrollTop = cuerpo.scrollHeight;
 }
-
 function pintarHora(){
   const div = document.createElement("div");
   div.className = "msg hora";
-  div.textContent = horaActual();
+  div.textContent = new Date().toLocaleTimeString("es-MX",{hour:"2-digit",minute:"2-digit"});
   cuerpo.appendChild(div);
   cuerpo.scrollTop = cuerpo.scrollHeight;
 }
-
 function mostrarEscribiendo(){
   if (document.querySelector(".escribiendo")) return;
   const d = document.createElement("div");
@@ -601,39 +869,86 @@ function mostrarEscribiendo(){
   cuerpo.appendChild(d);
   cuerpo.scrollTop = cuerpo.scrollHeight;
 }
-
 function quitarEscribiendo(){
   const d = document.querySelector(".escribiendo");
   if (d) d.remove();
 }
+function tiempoEscritura(txt){
+  return clamp(340 + txt.length * 15 + Math.random() * 430, 480, 2900);
+}
 
 /* =========================================================
-   5. LÓGICA DE RESPUESTA
+   5. MEMORIA DEL PANEL (localStorage)
    ========================================================= */
+const LS = {
+  dialogos: "santuario_dialogos_v1",
+  clave:    "santuario_clave_v1",
+  sesion:   "santuario_sesion_v1"
+};
+const CLAVE_DEFECTO_B64 = "c2FudHVhcmlvMjAyNg=="; // santuario2026
+
+let dialogos = [];
+let editandoId = null;
+
+function cargarDialogos(){
+  try{
+    const raw = JSON.parse(localStorage.getItem(LS.dialogos) || "[]");
+    dialogos = Array.isArray(raw) ? raw : [];
+  }catch(e){ dialogos = []; }
+}
+function guardarDialogos(){
+  try{ localStorage.setItem(LS.dialogos, JSON.stringify(dialogos)); return true; }
+  catch(e){ return false; }
+}
+cargarDialogos();
+
+function claveGuardada(){
+  const g = localStorage.getItem(LS.clave);
+  try{ return g ? atob(g) : atob(CLAVE_DEFECTO_B64); }
+  catch(e){ return atob(CLAVE_DEFECTO_B64); }
+}
+
+/* =========================================================
+   6. MOTOR DE RESPUESTAS
+   ========================================================= */
+function puntuar(keys, t){
+  let p = 0;
+  for (const k of keys || []){
+    const nk = normalizar(k);
+    if (!nk) continue;
+    if (t.includes(nk)) p += nk.length >= 6 ? 3 : 2;
+  }
+  return p;
+}
+
+function buscarAprendido(texto){
+  const t = normalizar(texto);
+  let mejor = null, mejorP = 0;
+  for (const d of dialogos){
+    if (d.activo === false) continue;
+    let p = puntuar(d.keys, t);
+    if (normalizar(d.pregunta || "") === t) p += 20;
+    if (p > mejorP){ mejorP = p; mejor = d; }
+  }
+  return mejorP >= 2 ? mejor : null;
+}
+
+function buscarBase(texto){
+  const t = normalizar(texto);
+  let mejor = null, mejorP = 0;
+  for (const item of BASE){
+    const p = puntuar(item.keys, t);
+    if (p > mejorP){ mejorP = p; mejor = item; }
+  }
+  return mejorP >= 2 ? mejor : null;
+}
+
 function elegirVariante(item){
-  // evita repetir exactamente la misma respuesta dos veces seguidas
   let i = Math.floor(Math.random() * item.r.length);
   if (item.r.length > 1 && i === estado.ultimoIndice) i = (i + 1) % item.r.length;
   estado.ultimoIndice = i;
-
   const v = item.r[i];
-  return Array.isArray(v) ? v : [v];
-}
-
-function buscarTema(texto){
-  const t = normalizar(texto);
-  let mejor = null, mejorPuntaje = 0;
-
-  for (const item of BASE){
-    let puntaje = 0;
-    for (const k of item.keys){
-      const nk = normalizar(k);
-      if (!nk) continue;
-      if (t.includes(nk)) puntaje += nk.length >= 6 ? 3 : 2;
-    }
-    if (puntaje > mejorPuntaje){ mejorPuntaje = puntaje; mejor = item; }
-  }
-  return mejorPuntaje >= 2 ? mejor : null;
+  return Array.isArray(v) ? v.slice() : [v];
 }
 
 function capturarNombre(texto){
@@ -648,35 +963,28 @@ function capturarNombre(texto){
 function calcularRespuesta(texto){
   const plano = normalizar(texto);
 
-  // --- nombre ---
   if (capturarNombre(texto)){
-    return [
-      "¡Mucho gusto, " + estado.nombre + "! Ya te tengo anotado.",
-      "Dime qué andas buscando y te ayudo sin tanto rodeo 🙂"
-    ];
+    return ["¡Mucho gusto, "+estado.nombre+"! Ya te tengo anotado.",
+            "Dime qué andas buscando y te ayudo sin tanto rodeo 🙂"];
   }
 
-  // --- seguimiento: "y los domingos?", "y el envío?" ---
   const esSeguimiento = /^(y |entonces |y entonces |pero |oye y )/.test(plano);
-  if (esSeguimiento && estado.ultimoTema){
-    return elegirVariante(estado.ultimoTema).slice(0, 1);
-  }
+  if (esSeguimiento && estado.ultimoTema) return elegirVariante(estado.ultimoTema).slice(0,1);
 
-  // --- preguntas cortas tipo "si", "no", "ok" ---
   if (/^(si|sip|claro|va|ok|okay|dale|perfecto)$/.test(plano)){
-    return [
-      "Perfecto. ¿Te digo algo más o te dejo seguir leyendo?",
-      "Va. Si se te ocurre otra duda, aquí ando."
-    ];
+    return ["Perfecto. ¿Te digo algo más o te dejo seguir leyendo?",
+            "Va. Si se te ocurre otra duda, aquí ando."];
   }
 
-  // --- búsqueda normal ---
-  const tema = buscarTema(texto);
+  // 1) lo que enseñaste en el panel tiene prioridad
+  const ap = buscarAprendido(texto);
+  if (ap) return ap.burbujas.slice();
+
+  // 2) conocimiento base
+  const tema = buscarBase(texto);
   if (tema){
     estado.ultimoTema = tema;
-    const globos = elegirVariante(tema).slice();
-
-    // reacción previa ocasional, solo si el globo es largo
+    const globos = elegirVariante(tema);
     if (globos[0].length > 45 && Math.random() < 0.22){
       let idx = Math.floor(Math.random() * REACCIONES.length);
       if (idx === estado.ultimaReaccion) idx = (idx + 1) % REACCIONES.length;
@@ -686,12 +994,11 @@ function calcularRespuesta(texto){
     return globos;
   }
 
-  // --- fallback ---
   return alAzar(FALLBACK);
 }
 
 /* =========================================================
-   6. ENVÍO CON RITMO HUMANO
+   7. ENVÍO CON RITMO HUMANO
    ========================================================= */
 async function procesar(texto){
   if (estado.ocupado || !texto.trim()) return;
@@ -705,13 +1012,10 @@ async function procesar(texto){
   const globos = calcularRespuesta(texto.trim());
 
   for (let i = 0; i < globos.length; i++){
-    // pausa de "leer y pensar" antes del primer globo
     if (i === 0) await sleep(280 + Math.random() * 480);
-
     mostrarEscribiendo();
     await sleep(tiempoEscritura(globos[i]));
     quitarEscribiendo();
-
     pintar(globos[i], "bot");
     if (i < globos.length - 1) await sleep(300 + Math.random() * 450);
   }
@@ -722,7 +1026,7 @@ async function procesar(texto){
 }
 
 /* =========================================================
-   7. ARRANQUE Y EVENTOS
+   8. CHAT — eventos
    ========================================================= */
 function ajustarAltura(){
   input.style.height = "auto";
@@ -742,7 +1046,6 @@ function abrirChat(){
       mostrarEscribiendo();
       await sleep(1100);
       quitarEscribiendo();
-
       const h = new Date().getHours();
       const saludo = h < 12 ? "¡Buenos días!" : h < 19 ? "¡Buenas tardes!" : "¡Buenas noches!";
       pintar(saludo + " Soy el asistente del Santuario 🏮", "bot");
@@ -762,48 +1065,385 @@ function cerrarChat(){
 
 fab.addEventListener("click", () => estado.abierto ? cerrarChat() : abrirChat());
 $("#cerrarChat").addEventListener("click", cerrarChat);
-
-document.addEventListener("keydown", e => {
-  if (e.key === "Escape" && estado.abierto) cerrarChat();
-});
-
-form.addEventListener("submit", e => {
-  e.preventDefault();
-  procesar(input.value);
-});
-
+document.addEventListener("keydown", e => { if (e.key === "Escape" && estado.abierto) cerrarChat(); });
+form.addEventListener("submit", e => { e.preventDefault(); procesar(input.value); });
 input.addEventListener("input", ajustarAltura);
-
 input.addEventListener("keydown", e => {
-  if (e.key === "Enter" && !e.shiftKey){
-    e.preventDefault();
-    procesar(input.value);
-  }
+  if (e.key === "Enter" && !e.shiftKey){ e.preventDefault(); procesar(input.value); }
 });
-
-document.querySelectorAll(".chip").forEach(c => {
-  c.addEventListener("click", () => procesar(c.dataset.t));
-});
-
+document.querySelectorAll(".chip").forEach(c => c.addEventListener("click", () => procesar(c.dataset.t)));
 document.getElementById("anio").textContent = new Date().getFullYear();
-
-/* aviso discreto del botón a los pocos segundos (sin abrir nada) */
 setTimeout(() => { if (!estado.abierto) fab.classList.add("late"); }, 6500);
 
 /* =========================================================
-   8. SI QUIERES CONECTAR UN MODELO REAL MÁS ADELANTE
+   9. ACCESO SECRETO AL PANEL
+   ========================================================= */
+const veloClave = $("#veloClave");
+const inputClave = $("#inputClave");
+const errorClave = $("#errorClave");
+
+function pedirClave(){
+  if (sessionStorage.getItem(LS.sesion) === "1"){ abrirPanel(); return; }
+  veloClave.classList.add("abierto");
+  errorClave.textContent = "";
+  inputClave.value = "";
+  setTimeout(() => inputClave.focus(), 120);
+}
+function cerrarVelo(){
+  veloClave.classList.remove("abierto");
+  inputClave.value = "";
+  errorClave.textContent = "";
+}
+
+$("#formClave").addEventListener("submit", e => {
+  e.preventDefault();
+  if (inputClave.value === claveGuardada()){
+    sessionStorage.setItem(LS.sesion,"1");
+    cerrarVelo();
+    abrirPanel();
+  } else {
+    errorClave.textContent = "Esa no es. Intenta de nuevo.";
+    inputClave.value = "";
+    inputClave.focus();
+  }
+});
+$("#cancelarClave").addEventListener("click", cerrarVelo);
+veloClave.addEventListener("click", e => { if (e.target === veloClave) cerrarVelo(); });
+
+/* teclado: escribe "santuario" en cualquier parte */
+let bufferSecreto = "";
+document.addEventListener("keydown", e => {
+  const tag = (e.target.tagName || "").toLowerCase();
+  if (tag === "input" || tag === "textarea" || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (typeof e.key !== "string" || e.key.length !== 1) return;
+  bufferSecreto = (bufferSecreto + e.key.toLowerCase()).slice(-12);
+  if (bufferSecreto.includes("santuario")){ bufferSecreto = ""; pedirClave(); }
+});
+
+/* clics rápidos sobre el logo */
+let clicsLogo = 0, timerLogo = null;
+document.querySelector(".portada").addEventListener("click", e => {
+  if (!e.target.closest(".escenario") && !e.target.closest(".logo-real")) return;
+  clicsLogo++;
+  clearTimeout(timerLogo);
+  timerLogo = setTimeout(() => clicsLogo = 0, 1600);
+  if (clicsLogo >= 6){ clicsLogo = 0; clearTimeout(timerLogo); pedirClave(); }
+});
+
+/* atajo por URL */
+if (location.hash === "#panel"){ setTimeout(pedirClave, 400); }
+window.addEventListener("hashchange", () => { if (location.hash === "#panel") pedirClave(); });
+
+/* =========================================================
+   10. PANEL — abrir / cerrar / pestañas
+   ========================================================= */
+const panel = $("#panel");
+
+function abrirPanel(){
+  panel.classList.add("abierto");
+  document.body.style.overflow = "hidden";
+  renderLista();
+  renderBase();
+  actualizarContador();
+}
+function cerrarPanel(){
+  panel.classList.remove("abierto");
+  document.body.style.overflow = "";
+  if (location.hash === "#panel") history.replaceState(null,"",location.pathname);
+}
+$("#panelCerrar").addEventListener("click", () => {
+  cerrarPanel();
+  sessionStorage.removeItem(LS.sesion);
+});
+
+document.querySelectorAll(".tab").forEach(t => {
+  t.addEventListener("click", () => {
+    document.querySelectorAll(".tab").forEach(x => x.classList.remove("activo"));
+    document.querySelectorAll(".vista").forEach(x => x.classList.remove("activa"));
+    t.classList.add("activo");
+    $("#vista-" + t.dataset.vista).classList.add("activa");
+  });
+});
+
+function irAVista(nombre){
+  document.querySelectorAll(".tab").forEach(x => x.classList.toggle("activo", x.dataset.vista === nombre));
+  document.querySelectorAll(".vista").forEach(x => x.classList.toggle("activa", x.id === "vista-" + nombre));
+}
+
+/* =========================================================
+   11. PANEL — formulario
+   ========================================================= */
+const dPregunta  = $("#dPregunta");
+const dClaves    = $("#dClaves");
+const dRespuesta = $("#dRespuesta");
+const dEstado    = $("#dEstado");
+const formTitulo = $("#formTitulo");
+
+function derivarClaves(txt){
+  const n = normalizar(txt);
+  const palabras = n.split(" ").filter(w => w.length >= 4 && !STOP.has(w));
+  return [...new Set(palabras.slice(0,8))];
+}
+
+function limpiarForm(){
+  editandoId = null;
+  formTitulo.textContent = "Enseñarle algo nuevo al agente";
+  dPregunta.value = "";
+  dClaves.value = "";
+  dRespuesta.value = "";
+  dEstado.textContent = "";
+}
+
+$("#dLimpiar").addEventListener("click", limpiarForm);
+
+$("#formDialogo").addEventListener("submit", e => {
+  e.preventDefault();
+
+  const pregunta = dPregunta.value.trim();
+  const burbujas = dRespuesta.value.split(/\n|\|/).map(s => s.trim()).filter(Boolean);
+  if (!pregunta || !burbujas.length){
+    dEstado.style.color = "#ff6b73";
+    dEstado.textContent = "Falta la pregunta o la respuesta.";
+    return;
+  }
+
+  let claves = dClaves.value.split(",").map(s => s.trim()).filter(Boolean);
+  if (!claves.length) claves = derivarClaves(pregunta);
+
+  if (editandoId){
+    const i = dialogos.findIndex(d => d.id === editandoId);
+    if (i > -1){
+      dialogos[i].pregunta = pregunta;
+      dialogos[i].keys = claves;
+      dialogos[i].burbujas = burbujas;
+    }
+    dEstado.style.color = "#33d17a";
+    dEstado.textContent = "Actualizado ✓";
+  } else {
+    dialogos.unshift({
+      id: "d" + Date.now().toString(36) + Math.random().toString(36).slice(2,6),
+      pregunta: pregunta,
+      keys: claves,
+      burbujas: burbujas,
+      activo: true,
+      creado: Date.now()
+    });
+    dEstado.style.color = "#33d17a";
+    dEstado.textContent = "Guardado ✓ ya lo puede usar el agente";
+  }
+
+  guardarDialogos();
+  limpiarForm();
+  renderLista();
+  actualizarContador();
+  setTimeout(() => dEstado.textContent = "", 3200);
+});
+
+/* =========================================================
+   12. PANEL — lista de diálogos
+   ========================================================= */
+const listaDialogos = $("#listaDialogos");
+
+function renderLista(){
+  listaDialogos.innerHTML = "";
+
+  if (!dialogos.length){
+    listaDialogos.innerHTML = '<div class="vacio">Todavía no le has enseñado nada.<br>Empieza en «Nuevo diálogo».</div>';
+    return;
+  }
+
+  dialogos.forEach(d => {
+    const item = document.createElement("div");
+    item.className = "item" + (d.activo === false ? " pausado" : "");
+
+    const top = document.createElement("div");
+    top.className = "item-top";
+
+    const preg = document.createElement("div");
+    preg.className = "item-pregunta";
+    preg.textContent = d.pregunta;
+    top.appendChild(preg);
+
+    const botonesTop = document.createElement("div");
+    botonesTop.style.display = "flex";
+    botonesTop.style.gap = "6px";
+
+    const bActivo = document.createElement("button");
+    bActivo.className = "btn-mini";
+    bActivo.textContent = d.activo === false ? "Activar" : "Pausar";
+    bActivo.addEventListener("click", () => {
+      d.activo = d.activo === false;
+      guardarDialogos();
+      renderLista();
+    });
+    botonesTop.appendChild(bActivo);
+    top.appendChild(botonesTop);
+
+    item.appendChild(top);
+
+    const clavesDiv = document.createElement("div");
+    clavesDiv.className = "item-claves";
+    (d.keys || []).forEach(k => {
+      const tag = document.createElement("span");
+      tag.className = "clave-tag";
+      tag.textContent = k;
+      clavesDiv.appendChild(tag);
+    });
+    item.appendChild(clavesDiv);
+
+    const burbujasDiv = document.createElement("div");
+    burbujasDiv.className = "item-burbujas";
+    (d.burbujas || []).forEach(b => {
+      const el = document.createElement("div");
+      el.className = "burbuja";
+      el.textContent = b;
+      burbujasDiv.appendChild(el);
+    });
+    item.appendChild(burbujasDiv);
+
+    const btns = document.createElement("div");
+    btns.className = "item-botones";
+
+    const bEditar = document.createElement("button");
+    bEditar.className = "btn-mini";
+    bEditar.textContent = "✎ Editar";
+    bEditar.addEventListener("click", () => {
+      editandoId = d.id;
+      formTitulo.textContent = "Editando diálogo";
+      dPregunta.value = d.pregunta || "";
+      dClaves.value = (d.keys || []).join(", ");
+      dRespuesta.value = (d.burbujas || []).join("\n");
+      irAVista("nueva");
+      dPregunta.focus();
+    });
+
+    const bProbar = document.createElement("button");
+    bProbar.className = "btn-mini";
+    bProbar.textContent = "▶ Probar";
+    bProbar.addEventListener("click", () => {
+      cerrarPanel();
+      abrirChat();
+      setTimeout(() => procesar(d.pregunta), 900);
+    });
+
+    const bBorrar = document.createElement("button");
+    bBorrar.className = "btn-mini rojo";
+    bBorrar.textContent = "🗑 Eliminar";
+    bBorrar.addEventListener("click", () => {
+      if (!confirm("¿Eliminar este diálogo?")) return;
+      dialogos = dialogos.filter(x => x.id !== d.id);
+      guardarDialogos();
+      renderLista();
+      actualizarContador();
+    });
+
+    btns.append(bEditar, bProbar, bBorrar);
+    item.appendChild(btns);
+    listaDialogos.appendChild(item);
+  });
+}
+
+function actualizarContador(){
+  const n = dialogos.length;
+  $("#panelContador").textContent = n + (n === 1 ? " diálogo" : " diálogos");
+}
+
+/* =========================================================
+   13. PANEL — temas base
+   ========================================================= */
+function renderBase(){
+  const cont = $("#listaBase");
+  cont.innerHTML = "";
+  BASE.forEach(item => {
+    const div = document.createElement("div");
+    div.className = "base-item";
+
+    const h = document.createElement("h4");
+    h.textContent = item.id;
+    div.appendChild(h);
+
+    const p = document.createElement("p");
+    p.textContent = item.r.map(v => Array.isArray(v) ? v.join(" / ") : v).join("  ·  ");
+    div.appendChild(p);
+
+    const claves = document.createElement("div");
+    claves.className = "item-claves";
+    item.keys.slice(0,10).forEach(k => {
+      const t = document.createElement("span");
+      t.className = "clave-tag";
+      t.textContent = k;
+      claves.appendChild(t);
+    });
+    div.appendChild(claves);
+
+    cont.appendChild(div);
+  });
+}
+
+/* =========================================================
+   14. PANEL — ajustes
+   ========================================================= */
+$("#btnExportar").addEventListener("click", () => {
+  const blob = new Blob([JSON.stringify(dialogos, null, 2)], {type:"application/json"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "santuario-dialogos-" + new Date().toISOString().slice(0,10) + ".json";
+  a.click();
+  URL.revokeObjectURL(a.href);
+  $("#estadoAjustes").textContent = "Respaldo descargado ✓";
+});
+
+$("#btnImportar").addEventListener("click", () => $("#archivoImportar").click());
+
+$("#archivoImportar").addEventListener("change", e => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try{
+      const data = JSON.parse(reader.result);
+      if (!Array.isArray(data)) throw new Error("formato");
+      const validos = data.filter(d => d && d.pregunta && Array.isArray(d.burbujas));
+      dialogos = validos.concat(dialogos);
+      guardarDialogos();
+      renderLista();
+      actualizarContador();
+      $("#estadoAjustes").textContent = "Importados " + validos.length + " diálogos ✓";
+    }catch(err){
+      $("#estadoAjustes").textContent = "El archivo no tiene el formato correcto.";
+    }
+    e.target.value = "";
+  };
+  reader.readAsText(file);
+});
+
+$("#btnCambiarClave").addEventListener("click", () => {
+  const nueva = $("#dNuevaClave").value.trim();
+  if (nueva.length < 6){
+    $("#estadoAjustes").textContent = "Usa al menos 6 caracteres.";
+    return;
+  }
+  localStorage.setItem(LS.clave, btoa(nueva));
+  $("#dNuevaClave").value = "";
+  $("#estadoAjustes").textContent = "Contraseña actualizada ✓";
+});
+
+$("#btnBorrarTodo").addEventListener("click", () => {
+  if (!confirm("Se borrarán todos los diálogos que has enseñado. ¿Seguro?")) return;
+  dialogos = [];
+  guardarDialogos();
+  renderLista();
+  actualizarContador();
+  $("#estadoAjustes").textContent = "Lista vaciada.";
+});
+
+/* =========================================================
+   15. NOTA
    ---------------------------------------------------------
-   Reemplaza calcularRespuesta(texto) por algo así:
-   async function calcularRespuesta(texto){
-     const r = await fetch("/api/chat", {
-       method:"POST",
-       headers:{"Content-Type":"application/json"},
-       body: JSON.stringify({ mensaje: texto, historial: [], negocio: NEGOCIO })
-     });
-     const data = await r.json();
-     return Array.isArray(data.respuesta) ? data.respuesta : [data.respuesta];
-   }
-   El resto (ritmo, escribiendo, burbujas) ya funciona igual.
+   El panel guarda los diálogos en el navegador (localStorage).
+   La contraseña es una barrera del lado del cliente: sirve para
+   que nadie entre de curioso, pero si necesitas seguridad real
+   hazlo con un backend. Cambia la clave desde Ajustes.
    ========================================================= */
 </script>
 </body>

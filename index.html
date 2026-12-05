@@ -1,442 +1,810 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ezrabot | Tu asistente de cómics</title>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>El Santuario de los Cómics — Cómics, manga y coleccionables</title>
+<meta name="description" content="El Santuario de los Cómics: cómics, manga, tomos, figuras y coleccionables. Pregunta por horarios, envíos, preventas y novedades." />
+<link rel="icon" href="logo.png" />
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  :root{
+    --rojo:#d81f26;
+    --rojo-2:#ff3b44;
+    --rojo-osc:#8f1016;
+    --negro:#08080a;
+    --carbon:#111116;
+    --humo:#1a1a21;
+    --borde:#2a2a34;
+    --texto:#ececf1;
+    --gris:#9b9ba8;
+    --radio:16px;
+    --fuente:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--negro);color:var(--texto);font-family:var(--fuente);line-height:1.62;overflow-x:hidden}
+  img{max-width:100%;display:block}
+  a{color:inherit}
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
-  <style>
-    :root {
-      --azul: #1237a5;
-      --oscuro: #11152a;
-      --claro: #f5f7fc;
+  /* ---------- PORTADA ---------- */
+  .hero{
+    position:relative;min-height:92vh;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;gap:26px;
+    padding:60px 20px 80px;text-align:center;isolation:isolate;overflow:hidden;
+  }
+  .hero::before{
+    content:"";position:absolute;inset:0;z-index:-2;
+    background:
+      radial-gradient(58% 48% at 50% 36%, rgba(216,31,38,.45), transparent 70%),
+      radial-gradient(45% 42% at 88% 80%, rgba(216,31,38,.18), transparent 70%),
+      radial-gradient(42% 42% at 10% 80%, rgba(255,59,68,.12), transparent 70%),
+      linear-gradient(180deg,#0c0c10 0%,#08080a 72%);
+  }
+  .hero::after{
+    content:"";position:absolute;inset:0;z-index:-1;opacity:.18;
+    background-image:radial-gradient(rgba(255,255,255,.4) 1px,transparent 1px);
+    background-size:26px 26px;
+    -webkit-mask-image:radial-gradient(52% 52% at 50% 45%,#000 15%,transparent 78%);
+    mask-image:radial-gradient(52% 52% at 50% 45%,#000 15%,transparent 78%);
+  }
+  .logo{
+    width:min(520px,84vw);height:auto;
+    filter:drop-shadow(0 26px 60px rgba(0,0,0,.75));
+    animation:flotar 7s ease-in-out infinite;
+  }
+  .logo-fallback{
+    display:none;width:min(520px,84vw);aspect-ratio:1/1;border-radius:50%;
+    background:radial-gradient(circle at 50% 40%,var(--rojo-2),var(--rojo-osc) 70%);
+    place-items:center;font-weight:900;font-size:clamp(22px,5vw,40px);
+    line-height:1.1;letter-spacing:.02em;padding:24px;text-shadow:0 3px 0 rgba(0,0,0,.5);
+  }
+  .sin-logo .logo{display:none}
+  .sin-logo .logo-fallback{display:grid}
+  @keyframes flotar{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+
+  .tagline{max-width:620px;margin:0;color:var(--gris);font-size:clamp(15px,2.2vw,18px)}
+  .hero-botones{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+  .btn{
+    display:inline-flex;align-items:center;gap:9px;cursor:pointer;
+    padding:14px 26px;border-radius:999px;border:1px solid transparent;
+    font-size:15px;font-weight:700;font-family:inherit;text-decoration:none;
+    transition:transform .18s ease,box-shadow .2s ease,background .2s ease;
+  }
+  .btn:active{transform:scale(.97)}
+  .btn-primario{
+    background:linear-gradient(160deg,var(--rojo-2),var(--rojo-osc));color:#fff;
+    box-shadow:0 14px 34px rgba(216,31,38,.4);
+  }
+  .btn-primario:hover{box-shadow:0 18px 44px rgba(216,31,38,.55)}
+  .btn-fantasma{background:rgba(255,255,255,.04);border-color:var(--borde);color:var(--texto)}
+  .btn-fantasma:hover{background:rgba(255,255,255,.09)}
+
+  /* ---------- SECCIONES ---------- */
+  .seccion{max-width:1080px;margin:0 auto;padding:76px 20px}
+  .seccion h2{
+    font-size:clamp(23px,3.6vw,34px);margin:0 0 10px;line-height:1.2;
+    letter-spacing:-.01em;
+  }
+  .seccion .sub{color:var(--gris);margin:0 0 34px;max-width:600px}
+  .grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(232px,1fr))}
+  .card{
+    background:linear-gradient(180deg,var(--carbon),#0c0c11);
+    border:1px solid var(--borde);border-radius:var(--radio);
+    padding:24px 22px;transition:border-color .2s,transform .2s;
+  }
+  .card:hover{border-color:rgba(216,31,38,.55);transform:translateY(-3px)}
+  .card .ico{font-size:26px;margin-bottom:12px}
+  .card h3{margin:0 0 8px;font-size:17px}
+  .card p{margin:0;color:var(--gris);font-size:14.5px}
+
+  .datos{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+  .dato{display:flex;gap:12px;align-items:flex-start;font-size:15px}
+  .dato strong{display:block;font-size:13px;color:var(--rojo-2);letter-spacing:.06em;text-transform:uppercase}
+
+  footer{
+    border-top:1px solid var(--borde);padding:36px 20px 110px;text-align:center;
+    color:var(--gris);font-size:13.5px;
+  }
+
+  /* ---------- CHAT ---------- */
+  .fab{
+    position:fixed;right:20px;bottom:20px;width:62px;height:62px;border-radius:50%;
+    border:0;cursor:pointer;z-index:60;display:grid;place-items:center;color:#fff;
+    background:linear-gradient(160deg,var(--rojo-2),var(--rojo-osc));
+    box-shadow:0 14px 34px rgba(216,31,38,.45),0 4px 14px rgba(0,0,0,.55);
+    transition:transform .2s ease,box-shadow .2s ease;
+  }
+  .fab:hover{transform:scale(1.06);box-shadow:0 18px 42px rgba(216,31,38,.6)}
+  .fab .icono-cerrar{display:none}
+  .fab.activo .icono-chat{display:none}
+  .fab.activo .icono-cerrar{display:block}
+  .fab::after{
+    content:"";position:absolute;inset:-6px;border-radius:50%;
+    border:2px solid rgba(216,31,38,.5);opacity:0;
+  }
+  .fab.late::after{animation:pulso 2.2s ease-out infinite}
+  @keyframes pulso{0%{opacity:.75;transform:scale(.9)}100%{opacity:0;transform:scale(1.35)}}
+
+  .chat{
+    position:fixed;right:20px;bottom:96px;z-index:70;
+    width:min(392px,calc(100vw - 40px));height:min(640px,calc(100vh - 140px));
+    background:var(--carbon);border:1px solid var(--borde);border-radius:20px;
+    display:flex;flex-direction:column;overflow:hidden;
+    box-shadow:0 34px 80px rgba(0,0,0,.75);
+    transform:translateY(18px) scale(.97);opacity:0;pointer-events:none;
+    transition:transform .3s cubic-bezier(.2,.8,.3,1),opacity .24s ease;
+  }
+  .chat.abierto{transform:none;opacity:1;pointer-events:auto}
+
+  .chat-cab{
+    display:flex;align-items:center;gap:11px;padding:14px 16px;
+    border-bottom:1px solid var(--borde);
+    background:linear-gradient(180deg,rgba(216,31,38,.14),transparent);
+  }
+  .avatar{
+    width:40px;height:40px;border-radius:50%;flex:0 0 auto;overflow:hidden;
+    background:radial-gradient(circle at 50% 38%,var(--rojo-2),var(--rojo-osc) 72%);
+    display:grid;place-items:center;font-weight:900;font-size:13px;color:#fff;
+    border:1px solid rgba(255,255,255,.14);
+  }
+  .avatar img{width:100%;height:100%;object-fit:cover}
+  .chat-cab .info{flex:1;min-width:0}
+  .chat-cab .nombre{font-weight:700;font-size:14.5px;line-height:1.25}
+  .chat-cab .estado{
+    display:flex;align-items:center;gap:6px;font-size:12px;color:var(--gris);
+  }
+  .punto{width:7px;height:7px;border-radius:50%;background:#33d17a;box-shadow:0 0 8px #33d17a}
+  .cerrar{
+    background:transparent;border:0;color:var(--gris);cursor:pointer;
+    padding:8px;border-radius:9px;font-size:18px;line-height:1;
+  }
+  .cerrar:hover{background:rgba(255,255,255,.08);color:#fff}
+
+  .cuerpo{
+    flex:1;overflow-y:auto;padding:16px 14px 6px;
+    display:flex;flex-direction:column;gap:9px;scroll-behavior:smooth;
+  }
+  .cuerpo::-webkit-scrollbar{width:8px}
+  .cuerpo::-webkit-scrollbar-thumb{background:#2c2c37;border-radius:8px}
+
+  .msg{
+    max-width:85%;padding:10px 14px;border-radius:16px;font-size:14.5px;
+    white-space:pre-wrap;word-wrap:break-word;animation:subir .26s ease both;
+  }
+  .msg.bot{
+    align-self:flex-start;background:var(--humo);border:1px solid var(--borde);
+    border-bottom-left-radius:6px;color:var(--texto);
+  }
+  .msg.user{
+    align-self:flex-end;border-bottom-right-radius:6px;color:#fff;
+    background:linear-gradient(160deg,var(--rojo-2),var(--rojo-osc));
+  }
+  .msg.hora{
+    align-self:center;background:transparent;border:0;color:#6c6c78;
+    font-size:11.5px;letter-spacing:.04em;text-transform:uppercase;padding:4px 0;
+  }
+  @keyframes subir{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+  .escribiendo{
+    align-self:flex-start;background:var(--humo);border:1px solid var(--borde);
+    border-radius:16px;border-bottom-left-radius:6px;padding:13px 16px;
+    display:flex;gap:5px;animation:subir .2s ease both;
+  }
+  .escribiendo span{
+    width:7px;height:7px;border-radius:50%;background:#7c7c8a;
+    animation:rebote 1.15s infinite ease-in-out;
+  }
+  .escribiendo span:nth-child(2){animation-delay:.16s}
+  .escribiendo span:nth-child(3){animation-delay:.32s}
+  @keyframes rebote{0%,60%,100%{transform:translateY(0);opacity:.45}30%{transform:translateY(-5px);opacity:1}}
+
+  .chips{display:flex;gap:8px;padding:6px 14px 10px;overflow-x:auto;flex-wrap:nowrap}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{
+    flex:0 0 auto;background:rgba(255,255,255,.05);border:1px solid var(--borde);
+    color:var(--texto);font-size:12.5px;font-family:inherit;padding:8px 13px;
+    border-radius:999px;cursor:pointer;white-space:nowrap;transition:.18s;
+  }
+  .chip:hover{border-color:var(--rojo);background:rgba(216,31,38,.14)}
+
+  .entrada{
+    display:flex;gap:9px;align-items:flex-end;padding:10px 12px 12px;
+    border-top:1px solid var(--borde);background:#0e0e13;
+  }
+  .entrada textarea{
+    flex:1;resize:none;border:1px solid var(--borde);background:var(--humo);
+    color:var(--texto);font-family:inherit;font-size:14.5px;line-height:1.45;
+    padding:11px 14px;border-radius:14px;max-height:110px;min-height:44px;
+    outline:none;transition:border-color .18s;
+  }
+  .entrada textarea:focus{border-color:rgba(216,31,38,.7)}
+  .entrada textarea::placeholder{color:#6c6c78}
+  .enviar{
+    width:44px;height:44px;flex:0 0 auto;border-radius:50%;border:0;cursor:pointer;
+    display:grid;place-items:center;color:#fff;
+    background:linear-gradient(160deg,var(--rojo-2),var(--rojo-osc));
+    transition:transform .16s,opacity .16s;
+  }
+  .enviar:hover{transform:scale(1.06)}
+  .enviar:disabled{opacity:.4;cursor:not-allowed;transform:none}
+
+  @media (max-width:520px){
+    .chat{
+      right:0;left:0;bottom:0;width:100%;height:88vh;height:88dvh;
+      border-radius:20px 20px 0 0;border-left:0;border-right:0;border-bottom:0;
     }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      min-height: 100vh;
-      background: var(--claro);
-      color: var(--oscuro);
-      font-family: Arial, Helvetica, sans-serif;
-    }
-
-    header {
-      height: 76px;
-      padding: 0 8%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: white;
-      box-shadow: 0 2px 14px #121a3212;
-      position: relative;
-      z-index: 2;
-    }
-
-    .logo {
-      color: #101a45;
-      font-size: 36px;
-      font-weight: 900;
-      letter-spacing: -2px;
-      text-decoration: none;
-    }
-
-    nav {
-      display: flex;
-      align-items: center;
-      gap: 30px;
-    }
-
-    nav a {
-      color: #333a50;
-      font-size: 14px;
-      font-weight: 600;
-      text-decoration: none;
-      transition: color 0.2s;
-    }
-
-    nav a:hover {
-      color: var(--azul);
-    }
-
-    .menu-button {
-      display: none;
-      border: 0;
-      background: transparent;
-      color: var(--oscuro);
-      font-size: 26px;
-      cursor: pointer;
-    }
-
-    .hero {
-      min-height: 590px;
-      display: grid;
-      place-items: center;
-      position: relative;
-      overflow: hidden;
-      color: white;
-      text-align: center;
-      background:
-        linear-gradient(90deg, #090c25bb, #11152a44, #090c25bb),
-        url("https://images.unsplash.com/photo-1608889175123-8ee362201f81?auto=format&fit=crop&w=1800&q=85")
-        center 45% / cover;
-    }
-
-    .hero::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(0deg, #090c2580, transparent 55%);
-    }
-
-    .hero-content {
-      position: relative;
-      z-index: 1;
-      max-width: 780px;
-      padding: 50px 24px;
-    }
-
-    .eyebrow {
-      display: inline-block;
-      margin-bottom: 18px;
-      padding: 8px 14px;
-      border: 1px solid #ffffff70;
-      border-radius: 30px;
-      background: #ffffff1a;
-      font-size: 13px;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-    }
-
-    h1 {
-      margin-bottom: 18px;
-      font-size: clamp(42px, 8vw, 78px);
-      line-height: 1;
-      letter-spacing: -3px;
-    }
-
-    .hero p {
-      max-width: 600px;
-      margin: 0 auto 28px;
-      color: #f1f2ff;
-      font-size: 18px;
-      line-height: 1.6;
-    }
-
-    .primary-button {
-      display: inline-block;
-      padding: 14px 24px;
-      border: 0;
-      border-radius: 12px;
-      background: #546dff;
-      color: white;
-      font-size: 16px;
-      font-weight: 700;
-      text-decoration: none;
-      cursor: pointer;
-      transition: transform 0.2s, background 0.2s;
-    }
-
-    .primary-button:hover {
-      transform: translateY(-2px);
-      background: #3f58eb;
-    }
-
-    .section {
-      width: min(1100px, 90%);
-      margin: 0 auto;
-      padding: 58px 0;
-    }
-
-    .section h2 {
-      margin-bottom: 12px;
-      font-size: 30px;
-    }
-
-    .section-intro {
-      margin-bottom: 26px;
-      color: #626a7c;
-      line-height: 1.6;
-    }
-
-    .cards {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
-    }
-
-    .card {
-      padding: 22px;
-      border: 1px solid #e6e9f2;
-      border-radius: 16px;
-      background: white;
-      box-shadow: 0 8px 24px #1c28500a;
-    }
-
-    .card-icon {
-      margin-bottom: 14px;
-      font-size: 30px;
-    }
-
-    .card h3 {
-      margin-bottom: 8px;
-      font-size: 18px;
-    }
-
-    .card p {
-      color: #626a7c;
-      line-height: 1.5;
-    }
-
-    .chat-box {
-      max-width: 720px;
-      padding: 22px;
-      border: 1px solid #e6e9f2;
-      border-radius: 16px;
-      background: white;
-      box-shadow: 0 8px 24px #1c28500a;
-    }
-
-    #messages {
-      min-height: 100px;
-      max-height: 260px;
-      overflow-y: auto;
-      margin-bottom: 16px;
-    }
-
-    .message {
-      width: fit-content;
-      max-width: 90%;
-      margin: 8px 0;
-      padding: 11px 14px;
-      border-radius: 12px;
-      background: #f0f2f8;
-      line-height: 1.5;
-    }
-
-    .message.user {
-      margin-left: auto;
-      background: #e8edff;
-    }
-
-    .chat-form {
-      display: flex;
-      gap: 10px;
-    }
-
-    .chat-form input {
-      flex: 1;
-      min-width: 0;
-      padding: 13px;
-      border: 1px solid #dce0eb;
-      border-radius: 10px;
-      font-size: 15px;
-      outline: none;
-    }
-
-    .chat-form input:focus {
-      border-color: #546dff;
-    }
-
-    footer {
-      padding: 24px;
-      background: #10152d;
-      color: #d8dcef;
-      text-align: center;
-      font-size: 14px;
-    }
-
-    @media (max-width: 700px) {
-      header {
-        height: 68px;
-        padding: 0 5%;
-      }
-
-      .logo {
-        font-size: 30px;
-      }
-
-      .menu-button {
-        display: block;
-      }
-
-      nav {
-        display: none;
-        position: absolute;
-        top: 68px;
-        right: 0;
-        left: 0;
-        padding: 20px;
-        background: white;
-        box-shadow: 0 8px 14px #121a3212;
-        flex-direction: column;
-        gap: 18px;
-      }
-
-      nav.open {
-        display: flex;
-      }
-
-      .hero {
-        min-height: 500px;
-      }
-
-      .cards {
-        grid-template-columns: 1fr;
-      }
-
-      .chat-form {
-        flex-direction: column;
-      }
-
-      .chat-form button {
-        width: 100%;
-      }
-    }
-  </style>
+    .fab{bottom:16px;right:16px}
+    footer{padding-bottom:96px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+  }
+</style>
 </head>
-
 <body>
-  <header>
-    <a class="logo" href="#">Ezrabot</a>
 
-    <button class="menu-button" id="menuButton" aria-label="Abrir menú">
-      ☰
-    </button>
+<!-- ================= PORTADA ================= -->
+<header class="hero" id="inicio">
+  <h1 class="sr-only">El Santuario de los Cómics — cómics, manga y coleccionables</h1>
 
-    <nav id="menu">
-      <a href="#inicio">Inicio</a>
-      <a href="#explorar">Explorar</a>
-      <a href="#recomendaciones">Cómics</a>
-      <a href="#chat">Hablar con Ezrabot</a>
-    </nav>
+  <img src="logo.png" alt="El Santuario de los Cómics" class="logo"
+       onerror="this.parentNode.classList.add('sin-logo')" />
+  <div class="logo-fallback" aria-hidden="true">EL SANTUARIO<br>DE LOS CÓMICS</div>
+
+  <p class="tagline">
+    Cómics, manga, tomos y coleccionables. Un rincón para los que leen hasta el último panel —
+    y para los que preguntan por la preventa antes de que exista.
+  </p>
+
+  <div class="hero-botones">
+    <button class="btn btn-primario" onclick="abrirChat()">Hablar con el Santuario</button>
+    <a class="btn btn-fantasma" href="#servicios">Ver qué tenemos</a>
+  </div>
+</header>
+
+<!-- ================= SERVICIOS ================= -->
+<main>
+  <section class="seccion" id="servicios">
+    <h2>Lo que vas a encontrar</h2>
+    <p class="sub">Todo lo que entra a la tienda pasa por curaduría: si no nos gustaría tenerlo en casa, no lo traemos.</p>
+
+    <div class="grid">
+      <article class="card">
+        <div class="ico">📚</div>
+        <h3>Cómics y manga</h3>
+        <p>Tomos nuevos, tomos viejos que ya nadie encuentra y esa serie que dejaste a medias en 2014.</p>
+      </article>
+      <article class="card">
+        <div class="ico">🎯</div>
+        <h3>Preventas y apartados</h3>
+        <p>Te apartamos tu tomo antes de que salga. Pagas cuando llega, sin anticipos raros.</p>
+      </article>
+      <article class="card">
+        <div class="ico">📦</div>
+        <h3>Envíos a todo el país</h3>
+        <p>Embalados con cuidado real: bolsa, cartón y burbuja. Nada de tomos doblados por la esquina.</p>
+      </article>
+      <article class="card">
+        <div class="ico">🏮</div>
+        <h3>Eventos y firmas</h3>
+        <p>Torneos, presentaciones, firmas de autores y noches de lectura en la bodega de la tienda.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ================= DATOS ================= -->
+  <section class="seccion" id="contacto">
+    <h2>El Santuario en corto</h2>
+    <p class="sub">Y si algo no queda claro, pregúntale al asistente — está abajo a la derecha.</p>
+
+    <div class="datos">
+      <div class="dato"><div><strong>Horario</strong>Lun a sáb · 11:00 – 20:00<br>Dom · 12:00 – 18:00</div></div>
+      <div class="dato"><div><strong>Dirección</strong>Av. Principal 123, Local 4<br>Col. Centro</div></div>
+      <div class="dato"><div><strong>Contacto</strong>+52 55 1234 5678<br>hola@elsantuariodeloscomics.com</div></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  © <span id="anio"></span> El Santuario de los Cómics · Hecho por gente que dobla las esquinas de los libros.
+</footer>
+
+<!-- ================= CHAT ================= -->
+<button class="fab" id="fab" aria-label="Abrir chat" aria-expanded="false">
+  <svg class="icono-chat" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-4.9A8.4 8.4 0 0 1 12 3.1a8.4 8.4 0 0 1 9 8.4z"/>
+  </svg>
+  <svg class="icono-cerrar" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+    <path d="M6 6l12 12M18 6L6 18"/>
+  </svg>
+</button>
+
+<section class="chat" id="chat" role="dialog" aria-label="Chat con El Santuario">
+  <header class="chat-cab">
+    <div class="avatar">
+      <img src="logo.png" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'" />
+      <span style="display:none">ES</span>
+    </div>
+    <div class="info">
+      <div class="nombre">Santuario</div>
+      <div class="estado"><span class="punto"></span> en línea</div>
+    </div>
+    <button class="cerrar" id="cerrarChat" aria-label="Cerrar chat">✕</button>
   </header>
 
-  <main>
-    <section class="hero" id="inicio">
-      <div class="hero-content">
-        <span class="eyebrow">Tu universo de historias</span>
-        <h1>¡Hola! Soy Ezrabot</h1>
-        <p>
-          Descubre nuevos cómics, encuentra héroes increíbles
-          y crea tu próxima aventura.
-        </p>
-        <a class="primary-button" href="#explorar">Explorar cómics</a>
-      </div>
-    </section>
+  <div class="cuerpo" id="cuerpo" aria-live="polite"></div>
 
-    <section class="section" id="explorar">
-      <h2>¿Qué puedes hacer?</h2>
-      <p class="section-intro">
-        Cuéntame qué tipo de historias te gustan y te ayudaré a encontrar tu próxima lectura.
-      </p>
+  <div class="chips" id="chips">
+    <button class="chip" data-t="¿Cuál es el horario?">Horario</button>
+    <button class="chip" data-t="¿Hacen envíos?">Envíos</button>
+    <button class="chip" data-t="¿Qué novedades tienen?">Novedades</button>
+    <button class="chip" data-t="¿Cómo aparto un cómic?">Apartar un cómic</button>
+    <button class="chip" data-t="¿Aceptan tarjeta?">Pagos</button>
+  </div>
 
-      <div class="cards" id="recomendaciones">
-        <article class="card">
-          <div class="card-icon">🦸</div>
-          <h3>Conoce héroes</h3>
-          <p>Encuentra personajes nuevos y descubre sus aventuras.</p>
-        </article>
+  <form class="entrada" id="formChat">
+    <textarea id="texto" rows="1" placeholder="Escribe tu mensaje…" autocomplete="off"></textarea>
+    <button class="enviar" id="btnEnviar" type="submit" aria-label="Enviar">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M3.4 20.4 21 12 3.4 3.6 3.4 10l12.6 2-12.6 2z"/></svg>
+    </button>
+  </form>
+</section>
 
-        <article class="card">
-          <div class="card-icon">📚</div>
-          <h3>Recibe recomendaciones</h3>
-          <p>Busca cómics de acción, fantasía, misterio y mucho más.</p>
-        </article>
+<script>
+/* =========================================================
+   1. DATOS DEL NEGOCIO  ← edita solo este bloque
+   ========================================================= */
+const NEGOCIO = {
+  nombre:    "El Santuario de los Cómics",
+  horario:   "de lunes a sábado de 11:00 a 20:00, y los domingos de 12:00 a 18:00",
+  telefono:  "+52 55 1234 5678",
+  correo:    "hola@elsantuariodeloscomics.com",
+  direccion: "Av. Principal 123, Local 4, Col. Centro",
+  envios:    "a todo el país en 2 a 5 días hábiles",
+  pagos:     "efectivo, tarjeta, transferencia, OXXO y 3 o 6 meses sin intereses"
+};
 
-        <article class="card">
-          <div class="card-icon">✨</div>
-          <h3>Imagina historias</h3>
-          <p>Inventa ideas para personajes, mundos y aventuras originales.</p>
-        </article>
-      </div>
-    </section>
+/* =========================================================
+   2. CEREBRO DEL AGENTE
+   Cada bloque: keys = palabras que lo activan (sin acentos, minúsculas)
+                r = variantes de respuesta. Un array dentro = varios globos
+                    seguidos, para que no conteste todo en un solo bloque.
+   ========================================================= */
+const BASE = [
+  {
+    id:"saludo",
+    keys:["hola","buenas","buenos dias","buenas tardes","buenas noches","que tal","hey","saludos","holi","que onda","buen dia"],
+    r:[
+      ["¡Hola! 👋 Qué gusto tenerte por aquí.","¿Buscas algo en especial o vienes a cotorrear de cómics?"],
+      ["¡Buenas! ¿Cómo va todo? Cuéntame qué andas buscando hoy."],
+      ["¡Hey! Bienvenido al Santuario 🏮 ¿Te ayudo con algo en concreto o le damos una vuelta al catálogo?"],
+      ["¡Qué tal! Pasa, estás en tu casa. ¿Qué se te ofrece?"]
+    ]
+  },
+  {
+    id:"horario",
+    keys:["horario","abren","abierto","cierran","a que hora","que hora","domingo","sabado","festivo","puente","esta abierto"],
+    r:[
+      ["Abrimos "+NEGOCIO.horario+".","Los festivos a veces ajustamos, así que si vienes en puente mejor nos escribes antes y te confirmo."],
+      ["De 11 a 8 de lunes a sábado, sin cerrar a medio día.","Los domingos abrimos más tarde, a las 12. ¿Piensas caer por acá pronto?"],
+      ["Estamos "+NEGOCIO.horario+". ¿Quieres que te aparte algo para cuando vengas?"]
+    ]
+  },
+  {
+    id:"ubicacion",
+    keys:["donde","ubicacion","ubicados","direccion","llegar","sucursal","mapa","estacionamiento","como llego"],
+    r:[
+      ["Estamos en "+NEGOCIO.direccion+". Si vienes en metro, bajas y caminas dos cuadras, no tiene pierde.","Hay estacionamiento en la misma cuadra, por si vienes en coche."],
+      ["Nos ubicas en "+NEGOCIO.direccion+" — el local con el letrero rojo, no hay cómo equivocarse 📍"]
+    ]
+  },
+  {
+    id:"envios",
+    keys:["envio","envian","envias","enviamos","paqueteria","mandar","manda","entrega","domicilio","fuera de","provincia","otro estado","foraneo","mensajeria"],
+    r:[
+      ["Sí, mandamos "+NEGOCIO.envios+".","Los cómics van en bolsa, cartón y burbuja — nada de tomos llegando con la esquina doblada. El envío sale como 90 pesitos y arriba de 800 te sale gratis."],
+      ["Hacemos envíos "+NEGOCIO.envios+", a cualquier parte del país. ¿Es para tu ciudad o para mandárselo a alguien de regalo?"],
+      ["Claro que sí. Envío nacional "+NEGOCIO.envios+", y si el paquete llega maltratado lo reponemos, sin drama."]
+    ]
+  },
+  {
+    id:"pagos",
+    keys:["pago","pagar","tarjeta","transferencia","efectivo","meses sin intereses","msi","oxxo","deposito","credito","debito"],
+    r:[
+      ["Aceptamos "+NEGOCIO.pagos+".","Los meses sin intereses aplican arriba de 1,500, por si te lanzas por la colección completa 😏"],
+      ["Puedes pagar con "+NEGOCIO.pagos+". Lo que te acomode."]
+    ]
+  },
+  {
+    id:"novedades",
+    keys:["novedad","novedades","nuevo","nuevos","llego","llegaron","catalogo","tienen","tienes","stock","disponible","disponibles","tomo","tomos","manga","comic","comics","coleccionable","figura","figuras","que venden","que manejan"],
+    r:[
+      ["Mira, novedades entran cada semana — sobre todo los miércoles, que es cuando salen los tomos nuevos.","¿Hay alguna serie en particular que estés cazando? Así te digo si la tenemos o si te la aparto en preventa."],
+      ["Tenemos de todo un poco: shonen, seinen, cómic americano, novela gráfica y algo de editorial independiente.","Dime qué género te late y te tiro nombres concretos en vez de marearte con el catálogo entero."],
+      ["Acaba de llegar surtido nuevo de manga y unos tomos de colección que vuelan. ¿Te interesa alguna serie o andas explorando?"]
+    ]
+  },
+  {
+    id:"preventa",
+    keys:["preventa","reservar","reserva","apartar","apartado","aparto","separar"],
+    r:[
+      ["Se aparta fácil: me dices el título, te lo reservo a tu nombre y lo guardamos hasta 7 días.","No pides anticipo ni nada, pagas cuando vienes por él. ¿Qué título quieres que te aparte?"],
+      ["Para preventas igual — dejamos tu nombre anotado y te avisamos en cuanto llega. ¿Cuál le entras?"]
+    ]
+  },
+  {
+    id:"precios",
+    keys:["precio","precios","cuanto cuesta","cuanto sale","cuanto vale","costo","descuento","promocion","oferta","barato","caro"],
+    r:[
+      ["Depende del tomo: los sencillos andan entre 180 y 260, los de colección suben a partir de 400.","Si te llevas tres o más te hacemos 10% — sale mejor que comprarlos sueltos, la verdad."],
+      ["Los precios van desde unos 180 pesos en tomos normales. Tenemos también una caja de saldos con cosas buenas a mitad de precio, vale la pena hurgar."]
+    ]
+  },
+  {
+    id:"eventos",
+    keys:["evento","eventos","torneo","firma","firmas","autografo","presentacion","cosplay","convencion","actividad","actividades","tcg","cartas","rol"],
+    r:[
+      ["Sí, hacemos eventos seguido: firmas de autores, torneos de cartas y noches de lectura en la bodega.","Todo lo anunciamos primero en nuestras redes — si quieres te digo cuál es el siguiente."],
+      ["El próximo evento lo publicamos en redes con fecha y cupo. Los torneos de cartas son los sábados por la tarde, por cierto."]
+    ]
+  },
+  {
+    id:"devoluciones",
+    keys:["devolucion","devoluciones","devolver","cambiar","cambio","garantia","defectuoso","maltratado","venia roto","llego roto"],
+    r:[
+      ["Si llega maltratado o viene de imprenta, lo cambiamos sin discutir — solo tráelo con el ticket, o mándame foto si fue envío.","Lo único que no aplica es en tomos ya abiertos y leídos, eso sí."],
+      ["Tienes 15 días para cambios por defecto de fábrica, con ticket. Si fue por paquetería, con una foto arreglamos todo por mensaje."]
+    ]
+  },
+  {
+    id:"membresia",
+    keys:["membresia","club","puntos","lealtad","socio","tarjeta de cliente","programa"],
+    r:[
+      ["Tenemos el Club Santuario: acumulas un punto por cada 100 pesos y a los 50 puntos te llevas un tomo a elección.","Es gratis, solo pides tu tarjeta en el mostrador la próxima vez que vengas."]
+    ]
+  },
+  {
+    id:"online",
+    keys:["comprar","carrito","pagina","web","tienda en linea","pedido","pedidos","rastrear","seguimiento","mi orden","folio","cuando llega mi"],
+    r:[
+      ["Puedes pedir por aquí mismo o por WhatsApp y te lo mandamos. Si ya hiciste un pedido, pásame tu folio y te digo en qué va."],
+      ["Compramos igual en línea que en tienda: me dices qué quieres, te paso el total con envío y listo. ¿Ya tienes un pedido en curso?"]
+    ]
+  },
+  {
+    id:"mayoreo",
+    keys:["mayoreo","distribuidor","reventa","al por mayor","por volumen","tienda"],
+    r:[
+      ["Sí manejamos mayoreo desde 20 piezas, con precio especial. Escríbenos a "+NEGOCIO.correo+" contándonos qué títulos y cantidades, y te armamos la cotización."]
+    ]
+  },
+  {
+    id:"empleo",
+    keys:["trabajo","empleo","vacante","vacantes","contratan","contratando","curriculum","currículum","bolsa de trabajo"],
+    r:[
+      ["De vez en cuando sí andamos buscando gente — sobre todo si sabes de cómics y no te da miedo el inventario.","Manda tu CV a "+NEGOCIO.correo+" y lo dejamos en la lista para la próxima vacante."]
+    ]
+  },
+  {
+    id:"quienes",
+    keys:["quienes son","quienes somos","sobre ustedes","historia","que es el santuario","de donde son","cuanto llevan","quien esta detras"],
+    r:[
+      ["Somos una tienda de barrio que creció: empezamos con una mesa de saldos y hoy tenemos el local lleno de tomos.","La idea sigue siendo la misma — que encuentres eso que llevas años buscando, y que no te cueste un riñón."],
+      ["El Santuario nació de tres amigos que se peleaban por los tomos. Hoy es tienda, punto de reunión y excusa para no irse a casa temprano."]
+    ]
+  },
+  {
+    id:"bot",
+    keys:["bot","robot","humano","persona real","eres real","eres una ia","inteligencia artificial","maquina","hablo con alguien","gente real","eres una persona"],
+    r:[
+      ["Jajaja, me preguntan mucho eso. Soy el asistente del Santuario: contesto al instante, pero sí, soy un programa.","Igual trato de no sonar a robot aburrido. Y si prefieres hablar con alguien del equipo, escríbenos al "+NEGOCIO.telefono+" y te pasan con quien atiende la sucursal 🙂"],
+      ["Soy el asistente virtual de la tienda, no una persona 😅","Pero para cosas de pedidos, apartados o reclamos, mejor te paso con el equipo: "+NEGOCIO.telefono+". Ahí sí te contesta alguien de carne y hueso."]
+    ]
+  },
+  {
+    id:"gracias",
+    keys:["gracias","mil gracias","se agradece","te agradezco","muy amable","perfecto gracias"],
+    r:[
+      ["¡Con gusto! Cualquier cosa me silbas."],
+      ["Para eso estoy 🙂 Que disfrutes la lectura."],
+      ["¡De nada! Y si te animas a venir, te guardo lugar en la mesa de la ventana."]
+    ]
+  },
+  {
+    id:"despedida",
+    keys:["adios","hasta luego","bye","nos vemos","me voy","chao","hasta pronto","buenas noches me voy"],
+    r:[
+      ["¡Nos vemos! Pásate cuando quieras, aquí seguimos 🏮"],
+      ["Va, cuídate. Y no dejes el tomo a medias, eh."],
+      ["¡Hasta pronto! Que tengas buen día."]
+    ]
+  }
+];
 
-    <section class="section" id="chat">
-      <h2>Habla con Ezrabot</h2>
-      <p class="section-intro">Escribe un mensaje para recibir una respuesta de demostración.</p>
+const FALLBACK = [
+  ["Mmm, esa no la tengo clara 🤔 ¿Me la preguntas de otra forma?","Si es algo muy específico, lo mejor es escribirnos directo al "+NEGOCIO.telefono+" y te contesta alguien del equipo."],
+  ["Uy, me agarraste en curva. ¿Lo intentamos otra vez? También puedes escribir a "+NEGOCIO.correo+" y te responde la gente real de la tienda."],
+  ["No te entendí del todo, la verdad 😅 ¿Buscas cómics, precios, envíos o algo de un pedido?"],
+  ["Esa se me escapó. Dame más pistas — título, serie o el tema que te interesa — y te ayudo mejor."]
+];
 
-      <div class="chat-box">
-        <div id="messages" aria-live="polite">
-          <div class="message">¡Hola! ¿Qué tipo de cómic te gustaría leer?</div>
-        </div>
+const REACCIONES = ["Ah, oye... ","Mira, ","Va, te cuento: ","Claro, ","A ver... "];
 
-        <form class="chat-form" id="chatForm">
-          <input
-            id="userInput"
-            type="text"
-            placeholder="Por ejemplo: quiero un cómic de aventuras…"
-            autocomplete="off"
-            required
-          >
-          <button class="primary-button" type="submit">Enviar</button>
-        </form>
-      </div>
-    </section>
-  </main>
+/* =========================================================
+   3. UTILIDADES "HUMANAS"
+   ========================================================= */
+const $ = s => document.querySelector(s);
+const cuerpo   = $("#cuerpo");
+const chat     = $("#chat");
+const fab      = $("#fab");
+const form     = $("#formChat");
+const input    = $("#texto");
+const btnEnviar= $("#btnEnviar");
 
-  <footer>
-    Ezrabot · Hecho para amantes de los cómics
-  </footer>
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const alAzar = arr => arr[Math.floor(Math.random() * arr.length)];
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
-  <script>
-    const menuButton = document.getElementById("menuButton");
-    const menu = document.getElementById("menu");
-    const chatForm = document.getElementById("chatForm");
-    const userInput = document.getElementById("userInput");
-    const messages = document.getElementById("messages");
+const estado = {
+  abierto:false,
+  ocupado:false,
+  nombre:null,
+  ultimoTema:null,
+  ultimoIndice:null,
+  ultimaReaccion:-1,
+  saludos:0
+};
 
-    menuButton.addEventListener("click", () => {
-      menu.classList.toggle("open");
-    });
+/* sin acentos, minúsculas, sin signos */
+function normalizar(t){
+  return (t || "").toLowerCase()
+    .normalize("NFD").replace(/[\u0300-\u036f]/g,"")
+    .replace(/[¿?¡!.,;:()"'¡]/g," ")
+    .replace(/\s+/g," ").trim();
+}
 
-    menu.querySelectorAll("a").forEach((link) => {
-      link.addEventListener("click", () => menu.classList.remove("open"));
-    });
+/* cuánto "tardaría" escribiendo: se siente humano, no instantáneo */
+function tiempoEscritura(txt){
+  const base = 340 + txt.length * 15;
+  return clamp(base + Math.random() * 430, 480, 2900);
+}
 
-    chatForm.addEventListener("submit", (event) => {
-      event.preventDefault();
+function horaActual(){
+  return new Date().toLocaleTimeString("es-MX",{hour:"2-digit",minute:"2-digit"});
+}
 
-      const text = userInput.value.trim();
-      if (!text) return;
+/* =========================================================
+   4. RENDER DEL CHAT
+   ========================================================= */
+function pintar(texto, quien){
+  const div = document.createElement("div");
+  div.className = "msg " + quien;
+  div.textContent = texto;              // textContent = seguro ante HTML
+  cuerpo.appendChild(div);
+  cuerpo.scrollTop = cuerpo.scrollHeight;
+}
 
-      addMessage(text, "user");
-      userInput.value = "";
+function pintarHora(){
+  const div = document.createElement("div");
+  div.className = "msg hora";
+  div.textContent = horaActual();
+  cuerpo.appendChild(div);
+  cuerpo.scrollTop = cuerpo.scrollHeight;
+}
 
-      setTimeout(() => {
-        addMessage(getReply(text), "bot");
-      }, 400);
-    });
+function mostrarEscribiendo(){
+  if (document.querySelector(".escribiendo")) return;
+  const d = document.createElement("div");
+  d.className = "escribiendo";
+  d.innerHTML = "<span></span><span></span><span></span>";
+  cuerpo.appendChild(d);
+  cuerpo.scrollTop = cuerpo.scrollHeight;
+}
 
-    function addMessage(text, sender) {
-      const message = document.createElement("div");
-      message.className = sender === "user" ? "message user" : "message";
-      message.textContent = text;
-      messages.appendChild(message);
-      messages.scrollTop = messages.scrollHeight;
+function quitarEscribiendo(){
+  const d = document.querySelector(".escribiendo");
+  if (d) d.remove();
+}
+
+/* =========================================================
+   5. LÓGICA DE RESPUESTA
+   ========================================================= */
+function elegirVariante(item){
+  // evita repetir exactamente la misma respuesta dos veces seguidas
+  let i = Math.floor(Math.random() * item.r.length);
+  if (item.r.length > 1 && i === estado.ultimoIndice) i = (i + 1) % item.r.length;
+  estado.ultimoIndice = i;
+
+  const v = item.r[i];
+  return Array.isArray(v) ? v : [v];
+}
+
+function buscarTema(texto){
+  const t = normalizar(texto);
+  let mejor = null, mejorPuntaje = 0;
+
+  for (const item of BASE){
+    let puntaje = 0;
+    for (const k of item.keys){
+      const nk = normalizar(k);
+      if (!nk) continue;
+      if (t.includes(nk)) puntaje += nk.length >= 6 ? 3 : 2;
     }
+    if (puntaje > mejorPuntaje){ mejorPuntaje = puntaje; mejor = item; }
+  }
+  return mejorPuntaje >= 2 ? mejor : null;
+}
 
-    function getReply(text) {
-      const lowerText = text.toLowerCase();
+function capturarNombre(texto){
+  const m = texto.match(/(?:me llamo|mi nombre es|soy)\s+([A-ZÁÉÍÓÚÑ][a-záéíóúñ]{2,18})/);
+  if (m && !/^(De|El|La|Un|Una|Nuevo|Nueva)$/i.test(m[1])){
+    estado.nombre = m[1];
+    return true;
+  }
+  return false;
+}
 
-      if (lowerText.includes("acción") || lowerText.includes("aventura")) {
-        return "¡Buena elección! Busca cómics de superhéroes con mucha acción y aventuras épicas.";
-      }
+function calcularRespuesta(texto){
+  const plano = normalizar(texto);
 
-      if (lowerText.includes("misterio")) {
-        return "¡El misterio es genial! Puedes buscar una historia detectivesca con pistas y giros inesperados.";
-      }
+  // --- nombre ---
+  if (capturarNombre(texto)){
+    return [
+      "¡Mucho gusto, " + estado.nombre + "! Ya te tengo anotado.",
+      "Dime qué andas buscando y te ayudo sin tanto rodeo 🙂"
+    ];
+  }
 
-      if (lowerText.includes("fantasía") || lowerText.includes("magia")) {
-        return "Te recomiendo explorar historias de fantasía con mundos mágicos, criaturas y héroes.";
-      }
+  // --- seguimiento: "y los domingos?", "y el envío?" ---
+  const esSeguimiento = /^(y |entonces |y entonces |pero |oye y )/.test(plano);
+  if (esSeguimiento && estado.ultimoTema){
+    return elegirVariante(estado.ultimoTema).slice(0, 1);
+  }
 
-      return "¡Suena interesante! Cuéntame si prefieres acción, humor, misterio o fantasía para recomendarte una historia.";
+  // --- preguntas cortas tipo "si", "no", "ok" ---
+  if (/^(si|sip|claro|va|ok|okay|dale|perfecto)$/.test(plano)){
+    return [
+      "Perfecto. ¿Te digo algo más o te dejo seguir leyendo?",
+      "Va. Si se te ocurre otra duda, aquí ando."
+    ];
+  }
+
+  // --- búsqueda normal ---
+  const tema = buscarTema(texto);
+  if (tema){
+    estado.ultimoTema = tema;
+    const globos = elegirVariante(tema).slice();
+
+    // reacción previa ocasional, solo si el globo es largo
+    if (globos[0].length > 45 && Math.random() < 0.22){
+      let idx = Math.floor(Math.random() * REACCIONES.length);
+      if (idx === estado.ultimaReaccion) idx = (idx + 1) % REACCIONES.length;
+      estado.ultimaReaccion = idx;
+      globos[0] = REACCIONES[idx] + globos[0].charAt(0).toLowerCase() + globos[0].slice(1);
     }
-  </script>
+    return globos;
+  }
+
+  // --- fallback ---
+  return alAzar(FALLBACK);
+}
+
+/* =========================================================
+   6. ENVÍO CON RITMO HUMANO
+   ========================================================= */
+async function procesar(texto){
+  if (estado.ocupado || !texto.trim()) return;
+
+  pintar(texto.trim(), "user");
+  input.value = "";
+  ajustarAltura();
+  estado.ocupado = true;
+  btnEnviar.disabled = true;
+
+  const globos = calcularRespuesta(texto.trim());
+
+  for (let i = 0; i < globos.length; i++){
+    // pausa de "leer y pensar" antes del primer globo
+    if (i === 0) await sleep(280 + Math.random() * 480);
+
+    mostrarEscribiendo();
+    await sleep(tiempoEscritura(globos[i]));
+    quitarEscribiendo();
+
+    pintar(globos[i], "bot");
+    if (i < globos.length - 1) await sleep(300 + Math.random() * 450);
+  }
+
+  estado.ocupado = false;
+  btnEnviar.disabled = false;
+  input.focus();
+}
+
+/* =========================================================
+   7. ARRANQUE Y EVENTOS
+   ========================================================= */
+function ajustarAltura(){
+  input.style.height = "auto";
+  input.style.height = Math.min(input.scrollHeight, 110) + "px";
+}
+
+function abrirChat(){
+  chat.classList.add("abierto");
+  fab.classList.add("activo");
+  fab.setAttribute("aria-expanded","true");
+  fab.classList.remove("late");
+  estado.abierto = true;
+
+  if (cuerpo.children.length === 0){
+    pintarHora();
+    setTimeout(async () => {
+      mostrarEscribiendo();
+      await sleep(1100);
+      quitarEscribiendo();
+
+      const h = new Date().getHours();
+      const saludo = h < 12 ? "¡Buenos días!" : h < 19 ? "¡Buenas tardes!" : "¡Buenas noches!";
+      pintar(saludo + " Soy el asistente del Santuario 🏮", "bot");
+      await sleep(700);
+      pintar("Pregúntame por novedades, preventas, envíos o lo que necesites. Y si algo no te cuadra, te paso con el equipo.", "bot");
+    }, 350);
+  }
+  setTimeout(() => input.focus(), 420);
+}
+
+function cerrarChat(){
+  chat.classList.remove("abierto");
+  fab.classList.remove("activo");
+  fab.setAttribute("aria-expanded","false");
+  estado.abierto = false;
+}
+
+fab.addEventListener("click", () => estado.abierto ? cerrarChat() : abrirChat());
+$("#cerrarChat").addEventListener("click", cerrarChat);
+
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape" && estado.abierto) cerrarChat();
+});
+
+form.addEventListener("submit", e => {
+  e.preventDefault();
+  procesar(input.value);
+});
+
+input.addEventListener("input", ajustarAltura);
+
+input.addEventListener("keydown", e => {
+  if (e.key === "Enter" && !e.shiftKey){
+    e.preventDefault();
+    procesar(input.value);
+  }
+});
+
+document.querySelectorAll(".chip").forEach(c => {
+  c.addEventListener("click", () => procesar(c.dataset.t));
+});
+
+document.getElementById("anio").textContent = new Date().getFullYear();
+
+/* aviso discreto del botón a los pocos segundos (sin abrir nada) */
+setTimeout(() => { if (!estado.abierto) fab.classList.add("late"); }, 6500);
+
+/* =========================================================
+   8. SI QUIERES CONECTAR UN MODELO REAL MÁS ADELANTE
+   ---------------------------------------------------------
+   Reemplaza calcularRespuesta(texto) por algo así:
+   async function calcularRespuesta(texto){
+     const r = await fetch("/api/chat", {
+       method:"POST",
+       headers:{"Content-Type":"application/json"},
+       body: JSON.stringify({ mensaje: texto, historial: [], negocio: NEGOCIO })
+     });
+     const data = await r.json();
+     return Array.isArray(data.respuesta) ? data.respuesta : [data.respuesta];
+   }
+   El resto (ritmo, escribiendo, burbujas) ya funciona igual.
+   ========================================================= */
+</script>
 </body>
 </html>
